@@ -1,0 +1,395 @@
+openapi: 3.1.0
+info:
+  title: Veklom / Skies Sovereign Execution API
+  version: 1.0.0
+  x-api-version: "2026-11-01"
+  summary: Machine-discoverable contract for Mode A bilingual PII tokenization, Cedar MCP tool scoping, and fail-closed evidence verification.
+  description: |
+    Versioned OpenAPI 3.1 contract decoupling the consumer Spatial OS UI, the standalone WSL2 CLI (`veklom`), and M2M / AI agent discovery.
+    All endpoints enforce Canadian jurisdictional custody (`CA-QC` / `CA-ON` / `CA-BC`) and fail closed on policy, digest, or unmapped PII violations.
+servers:
+  - url: https://api.veklom.example/v1
+    description: Canadian Sovereign Bare-Metal Control Plane (QIX / TorIX)
+  - url: http://localhost:3000/v1
+    description: Local WSL2 / Docker Development Gateway
+
+security:
+  - OAuth2TokenExchange: []
+
+x-cli-root: veklom
+x-cli-compatibility:
+  minApiVersion: "2026-11-01"
+  legacyAliases:
+    - "vek-asd verify -> veklom audit verify-bundle"
+    - "skies auth bind -> veklom node attest"
+
+paths:
+  /.well-known/openapi.json:
+    get:
+      operationId: getOpenApiCatalog
+      summary: M2M OpenAPI 3.1 discovery document
+      x-cli-command: "veklom catalog show --format json"
+      security: []
+      responses:
+        "200":
+          description: Canonical OpenAPI 3.1 specification with CLI bindings.
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /.well-known/veklom-attestation.json:
+    get:
+      operationId: getNodeAttestation
+      summary: Live sovereign node residency and Merkle epoch (CR3/CR4)
+      x-cli-command: "veklom node attest"
+      security: []
+      responses:
+        "200":
+          description: Signed node residency and hardware register snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttestationSnapshot"
+
+  /proxy/tokenize:
+    post:
+      operationId: tokenizeOutboundPrompt
+      summary: Tokenize French/English Canadian PII (RAMQ, SIN, NER) before Mode A cloud burst
+      x-cli-command: "veklom proxy tokenize --session <id> --hop <hop> --file <path>"
+      parameters:
+        - $ref: "#/components/parameters/ApiVersionHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenizeRequest"
+      responses:
+        "200":
+          description: Redacted payload with session-scoped deterministic tokens.
+          headers:
+            X-Veklom-Policy-Version:
+              schema:
+                type: string
+                example: "ca-qc-bilingual-mcp-v1.0.0"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenizeResponse"
+        "409":
+          $ref: "#/components/responses/VaultShreddedError"
+
+  /proxy/detokenize:
+    post:
+      operationId: detokenizeAndVerifyResponse
+      summary: Verify upstream cloud/MCP response for unmapped PII and rehydrate locally
+      x-cli-command: "veklom proxy detokenize --session <id> --hop <hop> --file <path>"
+      parameters:
+        - $ref: "#/components/parameters/ApiVersionHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DetokenizeRequest"
+      responses:
+        "200":
+          description: Locally rehydrated response after passing unmapped-PII inspection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DetokenizeResponse"
+        "422":
+          description: Fail-closed refusal — upstream response contained unmapped PII (`UNMAPPED_PII_REFUSED`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FailClosedError"
+        "409":
+          $ref: "#/components/responses/VaultShreddedError"
+
+  /proxy/sessions/{sessionId}/shred:
+    post:
+      operationId: shredSessionVault
+      summary: O(1) cryptographic key-slot zeroization for a Mode A session vault
+      x-cli-command: "veklom proxy shred --session <id>"
+      parameters:
+        - $ref: "#/components/parameters/ApiVersionHeader"
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Session AES-256-GCM key zeroized; subsequent rehydration denied.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sessionId, shredded]
+                properties:
+                  sessionId:
+                    type: string
+                  shredded:
+                    type: boolean
+                    const: true
+
+  /mcp/tools/scope:
+    post:
+      operationId: scopeMcpTools
+      summary: Filter MCP tools/list via Cedar allowlist and enforce <=25 tool context cap
+      x-cli-command: "veklom mcp scope --tools <tools.json> --allow <allow.json> --max-tools 25"
+      parameters:
+        - $ref: "#/components/parameters/ApiVersionHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScopeToolsRequest"
+      responses:
+        "200":
+          description: Cedar-filtered MCP toolset capped at <= 25 tools.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScopeToolsResponse"
+        "403":
+          description: Sovereign policy violation — requested tool or capability denied by Cedar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FailClosedError"
+
+  /audit/verify-bundle:
+    post:
+      operationId: verifyEvidenceBundle
+      summary: Execute fail-closed 9-assertion SHA-256 and kernel outcome verification
+      x-cli-command: "veklom audit verify-bundle"
+      parameters:
+        - $ref: "#/components/parameters/ApiVersionHeader"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                manifestPath:
+                  type: string
+                  default: "evidence/assertion_records_16pt.json"
+                strictImmutableCommit:
+                  type: boolean
+                  default: true
+      responses:
+        "200":
+          description: All 9 assertions passed digest and observed_result checks.
+          headers:
+            X-Veklom-Merkle-Epoch:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyBundleResponse"
+        "422":
+          description: Fail-closed rejection — hash mismatch, placeholder commit, or outcome mismatch.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyBundleResponse"
+
+components:
+  securitySchemes:
+    OAuth2TokenExchange:
+      type: oauth2
+      description: Short-lived RFC 8693 OAuth 2.0 Token Exchange via self-hosted Keycloak/Zitadel.
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.veklom.example/realms/veklom/protocol/openid-connect/token
+          scopes:
+            "proxy:tokenize": Tokenize and detokenize Mode A payloads
+            "mcp:scope": Evaluate Cedar MCP tool allowlists
+            "audit:verify": Run and inspect fail-closed evidence gates
+
+  parameters:
+    ApiVersionHeader:
+      name: X-Veklom-Api-Version
+      in: header
+      required: false
+      schema:
+        type: string
+        default: "2026-11-01"
+
+  responses:
+    VaultShreddedError:
+      description: Session vault was already shredded (`VAULT_SHREDDED`).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/FailClosedError"
+
+  schemas:
+    AttestationSnapshot:
+      type: object
+      required: [primaryNodeId, jurisdiction, cr3MerkleRoot, cr4Epoch]
+      properties:
+        primaryNodeId:
+          type: string
+          enum: [ca-yyz-01, ca-yul-02, ca-yvr-03]
+        jurisdiction:
+          type: string
+          example: "CA-QC"
+        cr3MerkleRoot:
+          type: string
+          pattern: "^[a-f0-9]{64}$"
+        cr4Epoch:
+          type: integer
+          minimum: 1
+
+    TokenizeRequest:
+      type: object
+      required: [tenantId, sessionId, text]
+      properties:
+        tenantId:
+          type: string
+        sessionId:
+          type: string
+        hop:
+          type: string
+          enum: [prompt, rag_chunk, mcp_tool_args]
+          default: prompt
+        text:
+          type: string
+
+    TokenizeResponse:
+      type: object
+      required: [redactedText, tokensIssued, policyVersion]
+      properties:
+        redactedText:
+          type: string
+        policyVersion:
+          type: string
+        tokensIssued:
+          type: array
+          items:
+            type: object
+            required: [token, type, validator]
+            properties:
+              token:
+                type: string
+              type:
+                type: string
+                enum: [RAMQ, SIN, PERSON]
+              validator:
+                type: string
+
+    DetokenizeRequest:
+      type: object
+      required: [sessionId, text]
+      properties:
+        sessionId:
+          type: string
+        hop:
+          type: string
+          enum: [llm_response, mcp_tool_response]
+          default: llm_response
+        text:
+          type: string
+
+    DetokenizeResponse:
+      type: object
+      required: [rehydratedText, policyVersion]
+      properties:
+        rehydratedText:
+          type: string
+        policyVersion:
+          type: string
+
+    ScopeToolsRequest:
+      type: object
+      required: [principalId, tools]
+      properties:
+        principalId:
+          type: string
+        maxTools:
+          type: integer
+          minimum: 1
+          maximum: 25
+          default: 25
+        tools:
+          type: array
+          items:
+            type: object
+            required: [name]
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+
+    ScopeToolsResponse:
+      type: object
+      required: [scopedTools, droppedCount, maxToolsEnforced]
+      properties:
+        scopedTools:
+          type: array
+          maxItems: 25
+          items:
+            type: object
+            required: [name]
+            properties:
+              name:
+                type: string
+        droppedCount:
+          type: integer
+        maxToolsEnforced:
+          type: integer
+          const: 25
+
+    VerifyBundleResponse:
+      type: object
+      required: [status, exitCode, assertionCount, results]
+      properties:
+        status:
+          type: string
+          enum: [PASS, FAIL_CLOSED]
+        exitCode:
+          type: integer
+          enum: [0, 1]
+        assertionCount:
+          type: integer
+          const: 9
+        results:
+          type: array
+          items:
+            type: object
+            required: [assertion_id, artifact_present, artifact_hash_matches, test_outcome_matches, status]
+            properties:
+              assertion_id:
+                type: string
+              artifact_present:
+                type: boolean
+              artifact_hash_matches:
+                type: boolean
+              test_outcome_matches:
+                type: boolean
+              status:
+                type: string
+                enum: [PASS, FAIL_CLOSED]
+              failures:
+                type: array
+                items:
+                  type: string
+
+    FailClosedError:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: "UNMAPPED_PII_REFUSED"
+        message:
+          type: string

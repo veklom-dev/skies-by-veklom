@@ -1,0 +1,11 @@
+{
+  "assertion_id": "SEC-CLEANROOM.1",
+  "generated_at": "2026-12-05T20:25:02.940Z",
+  "transport_standard": "VLink QUIC UDP/443 (Logical Channel 100000 · 0 inbound TCP)",
+  "observed_result": {
+    "operation": "cleanroom_build_verify",
+    "outcome": "cleanroom_verified",
+    "ambient_leaks": 0
+  },
+  "raw_stdout_stderr": "Cleanroom workspace scan verified 0 ambient credential leaks and compliant QUIC UDP/443 (Logical Channel 100000) transport labels."
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "2026-07-28",
+  "name": "skies-by-veklom-compliance-gate",
+  "display_name": "Skies by Veklom Compliance Gate",
+  "description": "Local MCP preflight tools for Canadian zone allowlisting, Canadian identifier masking, isolated SQLite dry runs, VFRAC-1 receipt verification, and policy preflight attestations.",
+  "homepage": "https://veklom.com",
+  "availability": "local-only",
+  "public_endpoint": null,
+  "local_endpoint": "http://127.0.0.1:5001/mcp",
+  "authentication": "The local service has no OAuth configuration and must not be routed as a public MCP endpoint.",
+  "transports": [
+    {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "start:mcp:stdio"],
+      "working_directory": "Skies by Veklom source checkout"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "mask_and_validate_zone",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string" },
+          "sovereignZone": { "type": "string" },
+          "tenantId": { "type": "string" }
+        },
+        "required": ["text", "sovereignZone"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dry_run_sql_sandbox",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "sql": { "type": "string" } },
+        "required": ["sql"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "verify_execution_receipt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receipt": { "type": "object" },
+          "expectedPublicKeyHex": { "type": "string" }
+        },
+        "required": ["receipt"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "issue_policy_attestation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sovereignZone": { "type": "string" },
+          "policyProfile": { "type": "string", "enum": ["law25", "osfi-e23", "combined"] },
+          "subjectId": { "type": "string" },
+          "purpose": { "type": "string" }
+        },
+        "required": ["sovereignZone", "policyProfile"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "limitations": [
+    "Does not certify regulatory compliance or provide legal advice.",
+    "Receipt verification needs a caller-pinned signer public key for trusted identity verification.",
+    "The current-process VLink ledger is in memory and is not durable across restart.",
+    "Public OAuth resource-server mode is implemented but not configured or publicly deployed."
+  ]
+}

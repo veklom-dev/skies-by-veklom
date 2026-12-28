@@ -1,0 +1,50 @@
+# --- Secrets, Keys & Cloud Credentials (NEVER COMMIT) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.der
+*.jks
+*credentials*.json
+*service-account*.json
+firebase-adminsdk*.json
+.npmrc
+.pypirc
+
+# --- Local Auth, Databases & Sovereign Vault State ---
+pgdata/
+*.sqlite
+*.sqlite3
+*.db
+keycloak-data/
+zitadel-data/
+
+# --- Raw Captures, Ephemeral Disks & Kernel Artifacts ---
+*.pcap
+*.pcapng
+*.erofs
+*.img
+*.sock
+skies-erofs-test-*/
+tmp/
+
+# --- Node.js, Builds, Browser Captures & Logs ---
+node_modules/
+dist/
+build/
+.next/
+coverage/
+.playwright-cli/
+*.log
+npm-debug.log*
+
+# --- OS & Editor Files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

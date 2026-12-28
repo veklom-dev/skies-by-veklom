@@ -1,0 +1,9 @@
+# Veklom Skies Compliance Gate
+
+This plugin pairs a practical preflight workflow with the Skies MCP server. Use it before sending Canadian regulated identifiers to a model or proposing database changes. It can mask detected RAMQ and SIN values, check the Skies Canadian-zone allowlist, run SQL in an isolated in-memory SQLite overlay over the existing read-only baseline, verify VFRAC-1 receipts and current-process VLink ledger membership, and issue a locally signed policy-decision artifact.
+
+The plugin does not certify compliance, replace legal review, or prove that a cloud provider offers a particular residency or retention posture. Receipt verification without a caller-pinned public key reports a self-asserted signer. The MCP process's VLink ledger is in memory and resets when the process restarts. For production use, configure and pin the expected signer key, persist and protect the ledger, protect the MCP endpoint with the deployment's approved authentication, and review the privacy policy and terms before directory submission.
+
+The MCP service is started from the Skies repository with `npm run start:mcp` and binds to `127.0.0.1:5001`. The default endpoint exposes only these four reviewable tools; older Skies tools can be enabled explicitly for local compatibility with `SKIES_MCP_INCLUDE_LEGACY_TOOLS=1`.
+
+For a public deployment, set `SKIES_MCP_PUBLIC_ORIGIN`, `SKIES_MCP_OAUTH_ISSUER`, `SKIES_MCP_OAUTH_JWKS_URL`, and `SKIES_MCP_OAUTH_AUDIENCE`. Public mode fails at startup if any are missing, validates JWT signatures against the configured remote JWKS plus issuer and audience, and requires one tool-specific scope per MCP operation. It publishes RFC 9728 protected-resource metadata. In public mode, older `/v1/*` control-plane and tokenization endpoints return 404. Do not publish a remote listing until the organization’s approved authorization server, public privacy and terms pages, and DNS/tunnel route are configured and verified.

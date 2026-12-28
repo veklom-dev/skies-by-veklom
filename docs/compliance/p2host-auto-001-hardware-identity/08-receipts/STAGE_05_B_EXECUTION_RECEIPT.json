@@ -1,0 +1,10 @@
+{
+  "operation": "B-AUTO-001",
+  "scope_id": "scope:veklom:consequence:001",
+  "epoch": 2,
+  "holder": "HOST_B",
+  "action": "COMMITTED_AUTONOMOUS_CONSEQUENCE",
+  "executed_by": "BigCappo",
+  "tpm_fingerprint": "SHA256:d41e2c6f228de3d6f74d652d4c71f028f58fee97f288e244b0d52855b94a2a49",
+  "committed_at": "2026-09-18T06:47:26.454525+00:00"
+}

@@ -1,0 +1,32 @@
+# deploy/skies.service
+# Production systemd unit for Skies by Veklom (Ubuntu 24.04 / Canadian Bare-Metal Linux)
+# Install:
+#   sudo cp deploy/skies.service /etc/systemd/system/skies.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now skies
+
+[Unit]
+Description=Skies by Veklom — Sovereign Private-to-Cloud Operating Layer (Port 5000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/skies-by-veklom
+Environment=NODE_ENV=production
+Environment=PORT=5000
+EnvironmentFile=-/srv/skies-by-veklom/.env
+ExecStart=/usr/bin/npx tsx server.ts
+Restart=always
+RestartSec=3
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+# ACSC ISM / Linux Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/skies-by-veklom/data /srv/skies-by-veklom/.skies-state /srv/skies-by-veklom/logs /srv/skies-by-veklom/evidence
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

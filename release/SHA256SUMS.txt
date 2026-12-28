@@ -1,0 +1,2 @@
+7141f0dca77125e5f72bbb1a8fb4dae092c88e74b668a6493c0f95b116d12aad  skies-by-veklom-cloud-v1.0.0-rc1.zip
+b5b6a35ceec2adcf019c1b290bcc8c6f738efaccf629745a91fcc8c2c160f14c  skies-by-veklom-developer-pack-v1.0.0-rc1.zip

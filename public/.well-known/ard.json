@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "name": "VEKLOM",
+    "id": "did:web:veklom.com"
+  },
+  "entries": [
+    {
+      "id": "urn:air:veklom.com:mcp:skies",
+      "name": "Skies by VEKLOM — Sovereign AI Boundary",
+      "type": "application/mcp-server-card+json",
+      "url": "https://veklom.com/.well-known/mcp.json",
+      "representativeQueries": [
+        "enforce Law 25 PII redaction before calling cloud LLMs",
+        "run zero-copy read-only SQLite VirtualDB sandbox queries",
+        "verify cryptographic execution receipts for AI agents"
+      ]
+    },
+    {
+      "id": "urn:air:veklom.com:a2a:agent-card",
+      "name": "VEKLOM Governed Execution Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://veklom.com/.well-known/agent-card.json",
+      "representativeQueries": [
+        "discover VEKLOM governed agent execution capabilities",
+        "inspect single-use CAPPO permit verification rules"
+      ]
+    }
+  ]
+}

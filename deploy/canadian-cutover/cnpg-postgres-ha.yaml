@@ -1,0 +1,112 @@
+# Veklom / Skies Sovereign Control-Plane Cutover (Option 1)
+# Replaces us-west1 Google Cloud SQL with PostgreSQL 17 HA via CloudNativePG
+# on 100% Canadian-owned bare metal (Montreal QIX <-> Toronto TorIX, 5.8-6.5 ms
+# direct Highway 401 optical fiber — zero U.S. transit trombone, zero CLOUD Act exposure).
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: skies-sovereign-pg17
+  namespace: veklom-sovereign-ca
+  labels:
+    veklom.ca/jurisdiction: "ca-qc-on"
+    veklom.ca/law25-boundary: "strict-canadian-custody"
+    veklom.ca/bill-c8-s30: "enforced"
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.2
+  primaryUpdateStrategy: unsupervised
+  enableSuperuserAccess: false
+
+  # Synchronous local NVMe quorum across Montreal (Micrologic/eStruxture MTL-1) & Toronto (TorIX)
+  minSyncReplicas: 1
+  maxSyncReplicas: 2
+
+  postgresql:
+    parameters:
+      ssl: "on"
+      ssl_min_protocol_version: "TLSv1.3"
+      synchronous_commit: "remote_apply"
+      log_connections: "on"
+      log_disconnections: "on"
+      log_statement: "ddl"
+      password_encryption: "scram-sha-256"
+    pg_hba:
+      - hostssl all all 10.42.0.0/16 scram-sha-256
+      - host all all 0.0.0.0/0 reject
+
+  bootstrap:
+    initdb:
+      database: skies_control_plane
+      owner: skies_app
+      secret:
+        name: skies-pg17-app-credentials
+      dataChecksums: true
+
+  storage:
+    size: 250Gi
+    storageClass: canadian-nvme-luks2-crypt
+
+  backup:
+    retentionPolicy: "1825d" # 5-year Quebec Law 25 s. 3.8 WORM confidentiality incident retention
+    barmanObjectStore:
+      destinationPath: "s3://veklom-sovereign-wal-ca-qc-01/skies-pg17"
+      endpointURL: "https://s3.mtl-qix.micrologic.ca"
+      s3Credentials:
+        accessKeyId:
+          name: skies-sovereign-s3-creds
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: skies-sovereign-s3-creds
+          key: SECRET_ACCESS_KEY
+      wal:
+        compression: zstd
+        encryption: AES256
+      data:
+        compression: zstd
+        encryption: AES256
+
+  affinity:
+    topologyKey: topology.veklom.ca/canadian-ixp-zone
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: topology.veklom.ca/country
+                operator: In
+                values: ["CA"]
+              - key: topology.veklom.ca/us-parent-nexus
+                operator: In
+                values: ["none"]
+---
+# NetworkPolicy enforcing zero outbound egress to *.googleapis.com / *.firebaseapp.com
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: skies-pg17-zero-us-egress
+  namespace: veklom-sovereign-ca
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: skies-sovereign-pg17
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              veklom.ca/role: control-plane
+      ports:
+        - protocol: TCP
+          port: 5432
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.42.0.0/16 # Sovereign WireGuard QIX <-> TorIX mesh (5.8-6.5 ms RTT)
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 443
+        - protocol: UDP
+          port: 443

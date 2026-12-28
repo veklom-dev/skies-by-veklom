@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1",
+  "type": "m2m_governed_cloud_workspace",
+  "name": "Skies by Veklom",
+  "tagline": "Where Cloud Meets Its Private Side",
+  "provider": {
+    "organization": "Veklom Inc.",
+    "website": "https://veklom.com",
+    "contact": "veklomdev@gmail.com",
+    "ecosystem": ["Skies by Veklom", "CapabilityOS", "Kinetic3D"],
+    "attribution": "Powered by Veklom"
+  },
+  "branding": {
+    "logo": "/skies-logo.webp",
+    "icon": "/skies-icon.png",
+    "favicon": "/favicon.ico"
+  },
+  "discovery": {
+    "llms_txt": "/llms.txt",
+    "agent_card": "/.well-known/agent.json",
+    "mcp_manifest": "/.well-known/mcp.json",
+    "readiness_probe": "/api/ready"
+  },
+  "mcp": {
+    "protocol": "model-context-protocol",
+    "transport": ["http-jsonrpc-2.0", "stdio"],
+    "endpoint": "/mcp",
+    "standalone_port": 5001,
+    "self_service_claim": true
+  },
+  "payment_rails": {
+    "monthly_subscription": true,
+    "x402_m2m_metering": true,
+    "engineer_vault_one_time_addon": true
+  },
+  "governance_alignment": {
+    "frameworks": [
+      "ACSC ISM December 2026 (OSCAL 1.1.2)",
+      "Quebec Law 25",
+      "Canadian PIPEDA",
+      "Five Eyes Agentic AI Guidance"
+    ],
+    "ai_training_consent": "opt-out",
+    "zero_tracker_outbound_firewall": "default-deny"
+  },
+  "verified_evidence": {
+    "status": "7_of_9_verified_fail_closed",
+    "verified_assertions": [
+      "SEC-SANDBOX.1",
+      "SEC-SANDBOX.5",
+      "SEC-PCAP.1",
+      "SEC-CLEANROOM.1",
+      "FALS-MATRIX.1",
+      "DOSSIER.1",
+      "SPEC.1"
+    ],
+    "hardware_pending": ["SEC-WEB3.1", "SEC-AUDIO.1"]
+  }
+}

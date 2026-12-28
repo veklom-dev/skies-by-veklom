@@ -1,0 +1,45 @@
+name: Build VEKLOM Skies Windows .exe
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Verify SKIES .exe icon & branding assets
+        run: |
+          if (!(Test-Path "build/icon.ico")) { throw "Missing build/icon.ico" }
+          if (!(Test-Path "public/favicon.ico")) { throw "Missing public/favicon.ico" }
+          if (!(Test-Path "public/skies-logo.webp")) { throw "Missing public/skies-logo.webp" }
+
+      - name: Build Windows .exe (NSIS + Portable) with VEKLOM Skies icon
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: npx electron-builder --win nsis portable --x64
+
+      - name: Upload downloadable .exe artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: veklom-skies-windows-exe
+          path: |
+            dist/*.exe
+            dist/*.blockmap

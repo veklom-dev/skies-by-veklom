@@ -1,0 +1,20 @@
+{
+  "standard": "RFC 8785 JSON Canonicalization Scheme (JCS)",
+  "legalRule": "Federal Rules of Evidence 902(13) & 902(14)",
+  "timestampUtc": "2026-11-23T04:06:47.122Z",
+  "safeVault": "0x3a74772e925b54F7dAD7FD95c9f970",
+  "ensDomain": "veklom.base.eth",
+  "chainId": 8453,
+  "network": "Base Mainnet",
+  "capitalProtectedUsdc": 20450000,
+  "dailySpendCapUsdc": 500,
+  "spent24hUsdc": 142.1,
+  "remainingHeadroomUsdc": 357.9,
+  "revertedExploitsCount": 2,
+  "netTreasuryLossUsdc": 0,
+  "deltaC": 0,
+  "rfc8785DigestSha256": "0x7b226167656e74223a225361666553656e74696e656c222c2264656c746143223a307d",
+  "merkleRootSha256": "0xd4f3a9e1c2b5789a421b8f061298416d8a39c05e324ef5f68b321a590b1e32dc",
+  "ed25519Signature": "0x89abf012de9411bc4908a821948194bceca4819d91a92e40a012e8b2489c74829148bcae912",
+  "verificationVerdict": "VERIFIED_AUTHENTIC"
+}

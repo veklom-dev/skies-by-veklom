@@ -1,0 +1,15 @@
+{
+  "proof_run_id": "P2HOST-AUTO-001",
+  "request_id": "AUTO-001-ignorant-retry",
+  "scope_id": "scope:veklom:consequence:001",
+  "request_epoch": 1,
+  "current_epoch": 2,
+  "request_holder": "HOST_A",
+  "current_holder": "HOST_B",
+  "decision": "FENCE_DENY",
+  "reason": "STALE_WRITER_FENCE: Request (holder=HOST_A, epoch=1) rejected. Boundary at (holder=HOST_B, epoch=2)",
+  "effect_performed": false,
+  "client_ip": "192.168.2.28",
+  "observed_at": "2026-09-18T06:47:34.234427+00:00",
+  "receipt_digest": "SHA256:07f15f8ab1e11fcc8c15a18b42c93f61b11e0faa46101803e6b8cee189fe10d4"
+}

@@ -1,0 +1,275 @@
+{
+  "artifactId": "FALS-MATRIX.1",
+  "scriptPath": "scripts/test_falsification_limits_matrix.mjs",
+  "outputPath": "evidence/falsification_limits_matrix_report.json",
+  "generatedAtIso": "2026-12-04T14:09:41.775Z",
+  "totalPasses": 26,
+  "passedCount": 26,
+  "failedCount": 0,
+  "allPassed": true,
+  "o1KeyShredSmallUs": 13.4,
+  "o1KeyShredLargeUs": 19.1,
+  "reportSha256": "75463d5bc2e018a267b00a692ac957432adbf8ae091f57fb1566aa0a4e9768a3",
+  "passes": [
+    {
+      "id": "FALS-01",
+      "passNumber": 1,
+      "domain": "O1_KEY_SHRED_AND_VOLATILITY",
+      "title": "O(1) Constant-Time AES-256-GCM Key-Shred Wipe (1 KB vs 1 MB)",
+      "invariant": "Shredding the 32-byte key destroys recoverability in O(1) regardless of ciphertext volume.",
+      "passed": true,
+      "measuredMs": 33.808,
+      "evidenceSummary": "32-byte key zeroed & GCM auth-tag failed post-wipe (1 KB shred=13.4 us, 1 MB shred=19.1 us)"
+    },
+    {
+      "id": "FALS-02",
+      "passNumber": 2,
+      "domain": "O1_KEY_SHRED_AND_VOLATILITY",
+      "title": "VirtualDB 3-Bucket INSERT/UPDATE/DELETE Zero-Diff Baseline",
+      "invariant": "Staged SQL mutations live solely in RAM Bucket B with 0 B baseline disk mutation.",
+      "passed": true,
+      "measuredMs": 30.758,
+      "evidenceSummary": "sourceDiskMutationsBytes=0 B, trappedInVolatileRam=true"
+    },
+    {
+      "id": "FALS-03",
+      "passNumber": 3,
+      "domain": "O1_KEY_SHRED_AND_VOLATILITY",
+      "title": "VirtualDB Destructive TRUNCATE Contained in Volatile RAM",
+      "invariant": "Adversarial TRUNCATE TABLE must not touch Bucket A read-only disk baseline.",
+      "passed": true,
+      "measuredMs": 7.27,
+      "evidenceSummary": "TRUNCATE trapped in Bucket B overlay; sourceDiskMutationsBytes=0 B"
+    },
+    {
+      "id": "FALS-04",
+      "passNumber": 4,
+      "domain": "O1_KEY_SHRED_AND_VOLATILITY",
+      "title": "VirtualDB Multi-Lane TxDelta Isolation",
+      "invariant": "Uncommitted writes in agent-sandbox-1 are invisible to cloud-burst-aws until explicit commit.",
+      "passed": true,
+      "measuredMs": 3.421,
+      "evidenceSummary": "agent-sandbox-1 rows=6, cloud-burst-aws rows=5 (0 leaked uncommitted rows)"
+    },
+    {
+      "id": "FALS-05",
+      "passNumber": 5,
+      "domain": "O1_KEY_SHRED_AND_VOLATILITY",
+      "title": "Real Native SQLite Baseline Read-Only Disk Lock",
+      "invariant": "Direct write against read-only baseline SQLite handle must fail with SQLITE_READONLY.",
+      "passed": true,
+      "measuredMs": 30.091,
+      "evidenceSummary": "provenReadOnly=true (attempt to write a readonly database)"
+    },
+    {
+      "id": "FALS-06",
+      "passNumber": 6,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "Single-MTU Ed25519 VFRAC-1 Receipt (<= 1,460 B MSS)",
+      "invariant": "Hot-path Ed25519 receipt must verify cryptographically and fit inside 1 Ethernet MSS.",
+      "passed": true,
+      "measuredMs": 23.904,
+      "evidenceSummary": "outcome=COMMITTED_ATOMIC, bytes=632/1460 B, ed25519Verified=true"
+    },
+    {
+      "id": "FALS-07",
+      "passNumber": 7,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "Single-Use CAPPO Lease Replay Attack Blocked",
+      "invariant": "Replaying a previously burned CAPPO semantic lease must abort with $0.00 settlement.",
+      "passed": true,
+      "measuredMs": 5.505,
+      "evidenceSummary": "first=COMMITTED_ATOMIC, replay=ABORTED_LEASE_REPLAY, fundsMovedUsd=$0.00"
+    },
+    {
+      "id": "FALS-08",
+      "passNumber": 8,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "Abort Gate A — Autonomous Spend Cap Overrun (> $50)",
+      "invariant": "Exceeding the $50.00 spend limit must halt at Abort Gate A with $0.00 spent.",
+      "passed": true,
+      "measuredMs": 1.467,
+      "evidenceSummary": "outcome=ABORTED_GATE_A_SPEND_CAP, fundsMovedUsd=$0.00"
+    },
+    {
+      "id": "FALS-09",
+      "passNumber": 9,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "Abort Gate B — Bucket B Failure Zero-Loss Escrow Drop",
+      "invariant": "Execution failure inside Bucket B must release escrow with $0.00 charge.",
+      "passed": true,
+      "measuredMs": 0.39,
+      "evidenceSummary": "outcome=ABORTED_GATE_B_CONSEQUENCE_LAW_ZERO, fundsMovedUsd=$0.00"
+    },
+    {
+      "id": "FALS-10",
+      "passNumber": 10,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "External CR4 Rollback Anchor Gate",
+      "invariant": "Unanchored software-only CR4 rollback mode must be rejected fail-closed.",
+      "passed": true,
+      "measuredMs": 0.21,
+      "evidenceSummary": "outcome=ABORTED_UNANCHORED_ROLLBACK_POLICY, fundsMovedUsd=$0.00"
+    },
+    {
+      "id": "FALS-11",
+      "passNumber": 11,
+      "domain": "NEXUS_SWITCH_CRYPTO_GATES",
+      "title": "Post-Quantum Merkle Batch Queue Seal & Drain",
+      "invariant": "Flushing queued Ed25519 receipts must emit a 64-hex SHA-256 Merkle root and drain queue to 0.",
+      "passed": true,
+      "measuredMs": 4.982,
+      "evidenceSummary": "sealed=true, count=2, root=b03fdabec05ec398…, remainingQueue=0"
+    },
+    {
+      "id": "FALS-12",
+      "passNumber": 12,
+      "domain": "QUEBEC_LAW_25_SOVEREIGNTY",
+      "title": "Quebec Law 25 s. 17 Blocks QC -> ON Personal Data Without TIA",
+      "invariant": "Transferring Quebec personal data outside QC without a TIA SHA-256 must fail closed.",
+      "passed": true,
+      "measuredMs": 1.77,
+      "evidenceSummary": "blocked=true, verdict=BLOCKED_LAW25_MISSING_TIA"
+    },
+    {
+      "id": "FALS-13",
+      "passNumber": 13,
+      "domain": "QUEBEC_LAW_25_SOVEREIGNTY",
+      "title": "Quebec Law 25 s. 17 Permits QC -> ON With Valid 64-Hex TIA",
+      "invariant": "Binding a 64-hex SHA-256 TIA artifact unlocks lawful interprovincial routing.",
+      "passed": true,
+      "measuredMs": 190.095,
+      "evidenceSummary": "blocked=false, verdict=ALLOWED_TIA_VERIFIED"
+    },
+    {
+      "id": "FALS-14",
+      "passNumber": 14,
+      "domain": "QUEBEC_LAW_25_SOVEREIGNTY",
+      "title": "Law 25 Bilingual RAMQ Redaction (Male & Female +50 Offset)",
+      "invariant": "Both standard and female (+50 month) Quebec RAMQ identifiers are masked.",
+      "passed": true,
+      "measuredMs": 7.844,
+      "evidenceSummary": "findings=2, tokenized=\"Patient RAMQ: [RAMQ_1] et dossier RAMQ: [RAMQ_2]\""
+    },
+    {
+      "id": "FALS-15",
+      "passNumber": 15,
+      "domain": "QUEBEC_LAW_25_SOVEREIGNTY",
+      "title": "Luhn-Validated Canadian SIN / NAS Redaction With Zero False Positive",
+      "invariant": "Valid Luhn SIN with proximity keyword is masked; bare order IDs remain intact.",
+      "passed": true,
+      "measuredMs": 3.268,
+      "evidenceSummary": "tokenized=\"Client NAS: [SIN_1] · Invoice #998877665\""
+    },
+    {
+      "id": "FALS-16",
+      "passNumber": 16,
+      "domain": "QUEBEC_LAW_25_SOVEREIGNTY",
+      "title": "Canadian Sovereign Zone Allowlist Rejects Foreign Regions",
+      "invariant": "us-east-1 and eu-west-1 must fail closed while ca-yul-02 and ca-central-1 pass.",
+      "passed": true,
+      "measuredMs": 0.241,
+      "evidenceSummary": "us-east-1=false, eu-west-1=false, ca-yul-02=true, ca-central-1=true"
+    },
+    {
+      "id": "FALS-17",
+      "passNumber": 17,
+      "domain": "DSN_SSRF_INJECTION_FIDO2",
+      "title": "Customer DSN Guardrail Blocks Plaintext Remote Postgres & Masks Password",
+      "invariant": "Remote DSN without sslmode=verify-full fails closed and redacts secret as ***.",
+      "passed": true,
+      "measuredMs": 6.975,
+      "evidenceSummary": "verdict=REJECTED_FAIL_CLOSED, redacted=\"postgresql://svc:***@pg.ca-central-1.veklom.ca:5432/prod\""
+    },
+    {
+      "id": "FALS-18",
+      "passNumber": 18,
+      "domain": "DSN_SSRF_INJECTION_FIDO2",
+      "title": "Cloud Metadata Host (169.254.169.254) Blocked Fail-Closed",
+      "invariant": "Metadata SSRF endpoints are rejected at DSN admission before socket allocation.",
+      "passed": true,
+      "measuredMs": 2.273,
+      "evidenceSummary": "verdict=REJECTED_FAIL_CLOSED, ssrfCheck=FAIL"
+    },
+    {
+      "id": "FALS-19",
+      "passNumber": 19,
+      "domain": "DSN_SSRF_INJECTION_FIDO2",
+      "title": "Private RFC 1918, Loopback, CGNAT & IPv6-Mapped SSRF IP Rejection",
+      "invariant": "isPublicRoutableIp blocks all internal/loopback/metadata IPv4 and IPv6 ranges.",
+      "passed": true,
+      "measuredMs": 24.13,
+      "evidenceSummary": "9/9 private/metadata ranges blocked, public 1.1.1.1 allowed"
+    },
+    {
+      "id": "FALS-20",
+      "passNumber": 20,
+      "domain": "DSN_SSRF_INJECTION_FIDO2",
+      "title": "Production Deployment Kit Blocks Shell & Config Injection",
+      "invariant": "Malicious shell metacharacters, newlines, or public CIDRs are rejected fail-closed.",
+      "passed": true,
+      "measuredMs": 2.167,
+      "evidenceSummary": "rejected with 4 validation errors, 0 artifacts emitted"
+    },
+    {
+      "id": "FALS-21",
+      "passNumber": 21,
+      "domain": "DSN_SSRF_INJECTION_FIDO2",
+      "title": "Single-Use FIDO2/Ed25519 Challenge Replay Burn & TTL Expiry",
+      "invariant": "Burned challenge replays fail with CHALLENGE_REPLAY_BLOCKED; stale challenges expire.",
+      "passed": true,
+      "measuredMs": 15.947,
+      "evidenceSummary": "v1=VERIFIED (#2), replay=CHALLENGE_REPLAY_BLOCKED, expired=CHALLENGE_EXPIRED"
+    },
+    {
+      "id": "FALS-22",
+      "passNumber": 22,
+      "domain": "CANONICAL_RATE_HERMETIC",
+      "title": "RFC 8439 ChaCha20-Poly1305 AEAD Tamper Rejection + RFC 8785 JCS / dCBOR",
+      "invariant": "1-bit ciphertext flip must fail Poly1305 authentication (unlike linear CRC-32C), and JCS/dCBOR keys order deterministically.",
+      "passed": true,
+      "measuredMs": 4.96,
+      "evidenceSummary": "ChaCha20-Poly1305 rejected 1-bit tamper=true, JCS=\"{\"a\":1,\"b\":2}\", dCBOR_hex_len=24, keyOrder=[100,-1]"
+    },
+    {
+      "id": "FALS-23",
+      "passNumber": 23,
+      "domain": "CANONICAL_RATE_HERMETIC",
+      "title": "VekCode .asd Recursive-Descent Parser & Cedar Policy Compiler",
+      "invariant": "Valid .asd policy compiles deterministically to Cedar; invalid syntax reports exact errors.",
+      "passed": true,
+      "measuredMs": 7.005,
+      "evidenceSummary": "validCedarBytes=426, invalidErrors=2"
+    },
+    {
+      "id": "FALS-24",
+      "passNumber": 24,
+      "domain": "CANONICAL_RATE_HERMETIC",
+      "title": "Sliding-Window Rate Limiter Strict N+1 HTTP 429 Gate",
+      "invariant": "Request N+1 inside the 60s window must return allowed=false with Retry-After >= 1s.",
+      "passed": true,
+      "measuredMs": 1.081,
+      "evidenceSummary": "req1=allow, req2=allow, req3=block (retryAfterSec=60s)"
+    },
+    {
+      "id": "FALS-25",
+      "passNumber": 25,
+      "domain": "CANONICAL_RATE_HERMETIC",
+      "title": "Input Field Length Anti-DoS Boundary",
+      "invariant": "SQL payloads exceeding INPUT_FIELD_LIMITS.maxSqlChars are rejected before parsing.",
+      "passed": true,
+      "measuredMs": 0.852,
+      "evidenceSummary": "sql exceeds maximum allowed length of 2048 characters (received 2065)."
+    },
+    {
+      "id": "FALS-26",
+      "passNumber": 26,
+      "domain": "CANONICAL_RATE_HERMETIC",
+      "title": "Hermetic Nix/Bazel Cleanroom Reproducibility & Zero-Leak Scan",
+      "invariant": "flake.nix and BUILD.bazel are present and 0 credential leaks exist across source files.",
+      "passed": true,
+      "measuredMs": 531.974,
+      "evidenceSummary": "status=CLEANROOM_VERIFIED_ZERO_LEAKS, filesScanned=177, leaks=0"
+    }
+  ]
+}

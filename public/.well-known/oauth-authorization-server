@@ -1,0 +1,14 @@
+{
+  "issuer": "https://auth.ca-yul-02.veklom.ca",
+  "token_endpoint": "https://auth.ca-yul-02.veklom.ca/oauth/token",
+  "jwks_uri": "https://auth.ca-yul-02.veklom.ca/.well-known/jwks.json",
+  "grant_types_supported": [
+    "urn:ietf:params:oauth:grant-type:token-exchange"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "private_key_jwt",
+    "tls_client_auth"
+  ],
+  "x-veklom-workload-identity": "Kubernetes SA SPIFFE SVID + RFC 8693 On-Behalf-Of (zero long-lived static API keys)",
+  "x-veklom-max-token-ttl-seconds": 300
+}

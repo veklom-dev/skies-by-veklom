@@ -1,0 +1,31 @@
+{
+  "witness_version": "1.0",
+  "state_frontier": {
+    "frontier_id": "frnt-2f51b8b7f0744b58",
+    "epoch": 100,
+    "lease_id": "ghost-lease-epoch100-200",
+    "prev_root_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "receipt_root_hash": "1f639405419f2bd87c7aee2d549b87aecbceedce0d50acb4224097b6683ba0d9",
+    "state_root_hash": "9e4d9ca3ef4bf27a4d71b2076575d2c22449f4a06f2bc4c91d6014c6b93fd216",
+    "receipt_count": 1,
+    "committed_at": "2026-09-24T18:13:00.291253+00:00",
+    "vchip_status": "COMMITTED"
+  },
+  "ghost_lease": {
+    "lease_id": "ghost-lease-epoch100-200",
+    "epoch_start": 100,
+    "epoch_end": 200,
+    "current_epoch": 100,
+    "authority_public_key": "03160f5525b8ed17d3ae356fa8fe457a5ff503c0ddc182cee4e993fc3619dbc4",
+    "issued_at": "2026-09-24T18:13:00.291253+00:00",
+    "expires_at": "2026-12-31T23:59:59Z",
+    "status": "ACTIVE",
+    "lease_policy_digest": "eb65ef88dd1cffaf80eb834c4efdd65d82b038c5ea3e7ec8a9e4adc5b91bef91"
+  },
+  "receipt_id": "qrcpt-e6e981bf52564a4c",
+  "payload_digest": "23025ec53e0acd207b595b4afc418d682066477cebb4d3c7e2c0219ddb15b936",
+  "signer_pubkey": "0450eb1214b17b92f146bd9a0cc283ca52c6fa622a3f8ba216da57cab055fc7d",
+  "state_root_hash": "9e4d9ca3ef4bf27a4d71b2076575d2c22449f4a06f2bc4c91d6014c6b93fd216",
+  "witness_digest": "3b2d09cebff0aff8af6e5796e5a6a36be0ce224445b1246177ddcb0cf451a8f5",
+  "generated_at": "2026-09-24T18:13:00.291253+00:00"
+}

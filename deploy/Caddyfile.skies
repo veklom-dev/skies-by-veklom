@@ -1,0 +1,22 @@
+# deploy/Caddyfile.skies
+# Production TLS 1.3 + HTTP/3 QUIC reverse proxy for Skies by Veklom
+# Run: SKIES_DOMAIN=skies.veklom.com caddy run --config deploy/Caddyfile.skies
+
+{$SKIES_DOMAIN:skies.veklom.com} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    X-Skies-AI-Training-Consent "opt-out"
+    -Server
+  }
+
+  reverse_proxy 127.0.0.1:5000 {
+    health_uri /api/ready
+    health_interval 15s
+    health_timeout 5s
+  }
+}

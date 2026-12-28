@@ -1,0 +1,37 @@
+# VEKLOM Zero-Overlap Suite — Cloudflare Tunnel Ingress Config
+# Protocol: HTTP/3 + QUIC (UDP) with automatic HTTP/2 fallback
+# Usage:
+#   cloudflared tunnel route dns <TUNNEL_NAME> skies.veklom.com
+#   cloudflared tunnel route dns <TUNNEL_NAME> kinetic3d.veklom.com
+#   cloudflared tunnel route dns <TUNNEL_NAME> raftslab.veklom.com
+#   cloudflared tunnel --protocol quic --config cloudflared-veklom-suite.yml run <TUNNEL_NAME>
+
+tunnel: <YOUR_TUNNEL_ID>
+credentials-file: C:\Users\veklom\.cloudflared\<YOUR_TUNNEL_ID>.json
+
+ingress:
+  # 1. Skies by Veklom (Port 5000 — Live Production)
+  - hostname: skies.veklom.com
+    service: http://127.0.0.1:5000
+
+  # 2. Kinetic3D — Verified Physical Software IDE (Port 6000)
+  - hostname: kinetic3d.veklom.com
+    service: http://127.0.0.1:6000
+
+  # 3. RaftSlab Community & Architecture Canvas (Port 8100 — Clear of CapabilityOS 8000-8099)
+  - hostname: raftslab.veklom.com
+    service: http://127.0.0.1:8100
+
+  # 4. V-Chip Sentinel — Edge Network & OT Intrusion Appliance (Port 8200)
+  - hostname: sentinel.veklom.com
+    service: http://127.0.0.1:8200
+
+  # 5. CapabilityOS RC1 (Port 3002 — Locked RC1 Bundle)
+  - hostname: veklom.com
+    service: http://127.0.0.1:3002
+
+  - hostname: www.veklom.com
+    service: http://127.0.0.1:3002
+
+  # Default fail-closed catch-all
+  - service: http_status:404

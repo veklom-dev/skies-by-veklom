@@ -1,0 +1,22 @@
+{
+  "schema": "veklom.attestation/v1",
+  "generatedAt": "2026-11-24T18:10:00.000Z",
+  "sovereignNodes": [
+    { "id": "ca-yyz-01", "exchange": "TorIX", "province": "ON", "rttTargetMs": "<15 ms" },
+    { "id": "ca-yul-02", "exchange": "QIX", "province": "QC", "rttTargetMs": "<15 ms" },
+    { "id": "ca-yvr-03", "exchange": "VanIX", "province": "BC", "rttTargetMs": "<15 ms" }
+  ],
+  "sovereignRegisters": {
+    "cr0Mode": "0x03",
+    "cr1FenceLocked": true,
+    "cr3MerkleRoot": "7c4e91f8b2a043d6e19a8f5c3027d4e8a6b9c1f2048e5d7a3c9f1b4e2d8a60c3",
+    "cr4MonotonicEpoch": 142,
+    "lawZeroConsequenceDeltaCad": 0
+  },
+  "lockerPhycerContract": {
+    "canonicalPort": 8092,
+    "cApiPort": 3003,
+    "forbiddenPorts": [3000, 8000],
+    "verified_runtime_state": "NOT_VERIFIED"
+  }
+}

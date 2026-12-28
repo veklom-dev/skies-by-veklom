@@ -1,0 +1,48 @@
+{
+  "schema": "veklom.compliance.seal-index.v1",
+  "updatedAtUtc": "2026-12-15T00:30:30Z",
+  "seals": [
+    {
+      "id": "QUANTUM_STRIKE_WITNESS_ROOT",
+      "sealRootSha256": "3b2d09cebff0aff8af6e5796e5a6a36be0ce224445b1246177ddcb0cf451a8f5",
+      "stateRootSha256": "9e4d9ca3ef4bf27a4d71b2076575d2c22449f4a06f2bc4c91d6014c6b93fd216",
+      "timestampUtc": "2026-09-24T18:13:00.291253Z",
+      "scope": "ID Quantique PCIe Hardware QRNG + Zero-State Holographic Resurrection (pre/post canonical DB hash match)",
+      "bundlePath": "docs/compliance/quantum-strike-witness",
+      "status": "verified"
+    },
+    {
+      "id": "V2_ONLINE_STABLE_CROSS_RUNTIME_SEAL",
+      "sealRootSha256": "56479106ffb1a9b029d87cf880f8990181848eb56d53e0c6d9daca51b20794cf",
+      "timestampUtc": "2026-09-21T08:09:43Z",
+      "scope": "V2 Online Stable Cross-Runtime Anchor",
+      "status": "archived"
+    },
+    {
+      "id": "P2HOST_V6_REPLAY_EQUIVALENCE",
+      "sealRootSha256": "250741819aea35707cb67047cb943d2bc75c689b6190d692170e3fc36c5fdc0a",
+      "timestampUtc": "2026-09-18T09:46:47.5169147Z",
+      "scope": "PostgreSQL 16 V6 Strict Replay Equivalence & A-F Collision Battery (5/5 SHA-256 verified)",
+      "bundlePath": "docs/compliance/p2host-v6-replay-equivalence",
+      "status": "verified"
+    },
+    {
+      "id": "P2HOST_AUTO_002_EPOCH_TRANSFER",
+      "sealRootSha256": "055ed05f7947621c2aac5ebe58b5ec3e1c7581d9577b0e4ef429c26c83a639ac",
+      "timestampUtc": "2026-09-18T07:12:21.931768Z",
+      "scope": "Cross-Host Monotonic Epoch-3 Authority Transfer (13/14 SHA-256 verified; sanitized public bundle)",
+      "bundlePath": "docs/compliance/p2host-auto-002-epoch-transfer",
+      "status": "verified_partial"
+    },
+    {
+      "id": "P2HOST_AUTO_001_HARDWARE_IDENTITY",
+      "sealRootSha256": "60dbe86aaab3ccbb72966de30bfcb22f54c158336b838fe85981ce5fb3ce7c49",
+      "timestampUtc": "2026-09-18T00:00:00Z",
+      "scope": "Host B Hardware Identity + Ignorant-Retry Denial (57/57 SHA-256 verified; sanitized public bundle)",
+      "bundlePath": "docs/compliance/p2host-auto-001-hardware-identity",
+      "status": "verified"
+    }
+  ],
+  "cartridgeRegistryPath": "docs/compliance/rcpt-1320-1335-cartridge-registry/registry.json",
+  "cartridgeCount": 27
+}

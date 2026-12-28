@@ -1,0 +1,53 @@
+{
+  "realm": "veklom-skies-ca-admin",
+  "displayName": "Veklom Skies Sovereign Admin (Canada)",
+  "enabled": true,
+  "sslRequired": "all",
+  "registrationAllowed": false,
+  "rememberMe": false,
+  "verifyEmail": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "failureFactor": 5,
+  "ssoSessionIdleTimeout": 900,
+  "ssoSessionMaxLifespan": 28800,
+  "accessTokenLifespan": 300,
+  "webAuthnPolicyRpEntityName": "Veklom Skies Sovereign Control Plane",
+  "webAuthnPolicyRpId": "auth.skies.veklom.ca",
+  "webAuthnPolicySignatureAlgorithms": ["ES256", "EdDSA"],
+  "webAuthnPolicyAttestationConveyancePreference": "direct",
+  "webAuthnPolicyAuthenticatorAttachment": "cross-platform",
+  "webAuthnPolicyRequireResidentKey": "Yes",
+  "webAuthnPolicyUserVerificationRequirement": "required",
+  "webAuthnPolicyCreateTimeout": 60,
+  "webAuthnPolicyAvoidSameAuthenticatorRegister": true,
+  "webAuthnPolicyPasswordlessRpEntityName": "Veklom Skies Hardware Cold Key",
+  "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+  "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+  "webAuthnPolicyPasswordlessAuthenticatorAttachment": "cross-platform",
+  "attributes": {
+    "veklom.ca.replaces": "firebase-auth-us-hosted",
+    "veklom.ca.assurance_framing": "Hardware-backed WebAuthn approval (userVerification + userPresence); formal NIST SP 800-63-4 AAL3 conformance assessment pending.",
+    "veklom.ca.hosting_boundary": "Canadian-owned bare metal (Micrologic / eStruxture / OVHcloud Beauharnois staging)",
+    "veklom.ca.secret_mount": "/run/secrets/db_url"
+  },
+  "clients": [
+    {
+      "clientId": "skies-control-plane-spa",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": ["https://skies.veklom.ca/*"],
+      "webOrigins": ["https://skies.veklom.ca"]
+    }
+  ]
+}

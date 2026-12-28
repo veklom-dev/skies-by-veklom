@@ -1,0 +1,18 @@
+# Veklom / Skies Sovereign Execution API
+
+> Machine-readable index for AI agents, MCP clients, and automated auditors.
+> All endpoints enforce Canadian custody (`CA-QC` / `CA-ON` / `CA-BC`) and fail closed on unmapped PII, Cedar policy denials, or SHA-256 evidence mismatches.
+
+## Discovery & Attestation
+- [OpenAPI 3.1 Catalog](/.well-known/openapi.json): Canonical Swagger/OpenAPI spec with `x-cli-command` WSL2 bindings (`api/openapi-v1.yaml` at `/api/openapi-v1.yaml`).
+- [Sovereign Node Attestation](/.well-known/veklom-attestation.json): Live Canadian node ID (`ca-yyz-01`, `ca-yul-02`, `ca-yvr-03`), `CR3` Merkle root, and monotonic `CR4` epoch.
+- [OAuth 2.0 Token Exchange](/.well-known/oauth-authorization-server): Short-lived RFC 8693 workload tokens via self-hosted Keycloak/Zitadel.
+
+## Mode A Bilingual PII Proxy
+- [POST /v1/proxy/tokenize](/v1/proxy/tokenize): Redacts Quebec RAMQ, Canadian SIN (Luhn + bilingual cues), and NER spans into `[RAMQ_n]`, `[SIN_n]`, `[PERSON_n]`.
+- [POST /v1/proxy/detokenize](/v1/proxy/detokenize): Fails closed (`UNMAPPED_PII_REFUSED`) if upstream cloud responses leak unmapped PII; otherwise rehydrates locally.
+- [POST /v1/proxy/sessions/{sessionId}/shred](/v1/proxy/sessions/{sessionId}/shred): Zeroizes the session AES-256-GCM key in O(1).
+
+## Hardened WebMCP & Evidence Gate
+- [POST /v1/mcp/tools/scope](/v1/mcp/tools/scope): Filters `tools/list` via Cedar partial evaluation and caps active session tools at `<= 25`.
+- [POST /v1/audit/verify-bundle](/v1/audit/verify-bundle): Runs the 9-assertion fail-closed verifier (`SEC-SANDBOX.5` EROFS, `SEC-PCAP.1` 0-packet capture, immutable `git rev-parse HEAD`).

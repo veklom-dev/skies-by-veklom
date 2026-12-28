@@ -1,0 +1,10 @@
+﻿{
+    "Subject":  "CN=Veklom Host B Evidence P2HOST-001 BIGCAPPO",
+    "FriendlyName":  "Veklom Host B Evidence — P2HOST-001",
+    "Thumbprint":  "C8CCDCF393CED71AC39BFD5D073CB37BAE1222A2",
+    "SerialNumber":  "146E4E7DC418CE804A4416B404447CD7",
+    "NotBefore":  "\/Date(1789706961000)\/",
+    "NotAfter":  "\/Date(1884401957000)\/",
+    "HasPrivateKey":  true,
+    "PSPath":  "Microsoft.PowerShell.Security\\Certificate::LocalMachine\\My\\C8CCDCF393CED71AC39BFD5D073CB37BAE1222A2"
+}

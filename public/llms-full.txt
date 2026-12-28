@@ -1,0 +1,23 @@
+# Veklom / SKIES Sovereign API Family — Complete Machine Specification (/llms-full.txt)
+
+## 1. Strict Three-Product Architectural Separation
+1. Consumer / Studio UI (SKIES 3D Control & VirtualDB Companion) — isolated visual plane consuming /v1/ APIs as a standard client.
+2. Standalone Enterprise WSL2 / POSIX CLI (`veklom` / `skies` / `vek-asd`) — backwards-compatible (`--api-version 2026-11-01`, v1/v2/v3 shims), recursive-descent VekCode `.asd` parser with SourceLocation tracking, RFC 8785 (JCS) + RFC 8949 §4.2.1 bytewise dCBOR canonicalizer.
+3. Standalone Swagger / OpenAPI 3.1.0 API Family Catalog — M2M `/.well-known/` discovery, `/llms.txt`, and Hardened WebMCP Gateway.
+
+## 2. Compressed Timescale Boundary (Hardened Now vs. Prior-Artwork Stubs)
+- Parser & Policy Engine: HARDENED NOW (VekCode .asd parser, Cedar partial-eval, RFC 8785 JCS, RFC 8949 §4.2.1 dCBOR) | STUBBED PRIOR ART (`VerifierAdapter` trait for live WASI 0.3 / Wasmtime 46 third-party plugin compilation).
+- WSL2 MicroVM & Kernel Fence: HARDENED NOW (`nestedVirtualization=true`, `/dev/kvm`, Firecracker v1.17.0+ / Kata v4.3.1+ policy gate, Tetragon <=34/38 trampoline cap, `SEC-PCAP.1: 0_external_packets`) | STUBBED PRIOR ART (`AttestationProvider` interface for AMD SEV-SNP / Intel TDX / NVIDIA H100 CC Trustee quotes; signed mock in dev, hard-fail in `strict-prod`).
+- Hardware Auth & Post-Quantum: HARDENED NOW (CDP WebAuthn / `virtual-fido` USB/IP, SHA-256 Merkle chain, OpenSSL 3.5 / liboqs FIPS 204 ML-DSA-65 3,309 B spec) | STUBBED PRIOR ART (`ColdKeyTransport` trait for physical Yubico Security Key C NFC AAL3 tap; zero software fallback in prod).
+- Sovereign Custody & Auth: HARDENED NOW (Self-hosted PostgreSQL 17/18 + Keycloak/Zitadel OIDC, eliminating us-west1 Cloud SQL & Firebase Auth) | STUBBED PRIOR ART (Multi-region Quebec bare metal Micrologic/eStruxture & PowerDNS Anycast across TorIX/QIX/VanIX).
+- Evidence & Audit: HARDENED NOW (9-Point `verify-evidence-bundle.mjs` SHA-256 fail-closed harness, OSCAL 1.1.2, Law 25 PIA & 5-Year WORM Incident Register) | STUBBED PRIOR ART (External third-party pen-test & May 1, 2027 OSFI E-23 / AMF audit sign-off).
+
+## 3. Optimal Lineage Bands (Self-Healing & Self-Aware)
+- GREEN (Nominal Sovereign): `drift = max(d_het, d_num) <= 10^-6`, loss `< 1%`, TorIX/QIX/VanIX RTT `< 15 ms`, CR4 monotonic -> Full `0x03` Hybrid or `0x02` Burst permitted.
+- AMBER (Self-Healing / Degraded): `10^-6 < drift <= 10^-4`, loss `1% - 5%`, latency spike `> 20 ms`, or LRU map warning -> Auto-throttle CR0 toward `0x01` Local, freeze external MCP write leases, rollback candidate LoRA to golden CR3 hash.
+- RED (OPERATION UNCERTAINTY FENCE): `drift > 10^-4`, loss `>= 5%` (well ahead of the measured 30% loss / 42.7 mm peak prediction error cliff), CR4 regression, unauthorized socket/DNS, or unmapped PII -> Tetragon SIGKILL (<1 ms), O(1) AES key shred in Bucket B ($0.00 consequence), WORM Law 25 Incident entry.
+
+## 4. Corridor Mini-Mesh Federated Anomaly Force Field
+- Primary Canadian IXP Mini-Nodes: `ca-yyz-01` (TorIX), `ca-yul-02` (QIX), `ca-yvr-03` (VanIX) + corridor edge hops.
+- Zero Plaintext PII Gossip: Only RFC 8949 CBOR + ML-DSA-65 signed anomaly vectors & policy hashes cross the `< 15 ms` private IXP mesh.
+- Pre-Emptive Mesh Immunization: Peer nodes inject blocked domains/syscalls into consolidated eBPF hash maps & Cedar `forbid` policies with `0` extra `fmod_ret` trampolines consumed (preserving Linux's 38-trampoline limit).

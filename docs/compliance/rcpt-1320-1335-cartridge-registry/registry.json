@@ -1,0 +1,223 @@
+﻿{
+    "schema":  "veklom.cartridge.registry.v1",
+    "generatedAtUtc":  "2026-12-15T00:15:25.8601985Z",
+    "totalCartridges":  27,
+    "cartridges":  [
+                       {
+                           "rcpt":  "RCPT-1312",
+                           "file":  "rcpt-1312-proof-carrying-skill-cartridges--two-plane-cartridge.json",
+                           "bytes":  36949,
+                           "sha256":  "f527674f5f24f2bf63b8fdce7e4152f98bbf306dc0b55b2555b6f68330dd424d",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1312-proof-carrying-skill-cartridges--two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1313",
+                           "file":  "rcpt-1313-decoupled-architecture-with-hard-two-plane-cartridge.json",
+                           "bytes":  36186,
+                           "sha256":  "bf0d64e1db75514656367b72931d19a3ed290eed9d55878a74964c436f79a66a",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1313-decoupled-architecture-with-hard-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1314",
+                           "file":  "rcpt-1314-pinned-shared-memory-with-cgroup-two-plane-cartridge.json",
+                           "bytes":  35975,
+                           "sha256":  "75bb7e454af8b759f9f686975bed52480305f7f4bb1f66592b2cee79628970e3",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1314-pinned-shared-memory-with-cgroup-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1316",
+                           "file":  "rcpt-1316-deterministic-skill-routing-is-a-two-plane-cartridge.json",
+                           "bytes":  40985,
+                           "sha256":  "9fd2bf75a01ecae0d698c291499de80b88c865f027037c4fa7f0fa4775608c42",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1316-deterministic-skill-routing-is-a-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1317",
+                           "file":  "rcpt-1317-fsm-based-logit-masking-is-a-pow-two-plane-cartridge.json",
+                           "bytes":  41656,
+                           "sha256":  "83b57628337688fd048b42016ecd07cb50a48d8201a78d76ae2725ba192ebf7f",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1317-fsm-based-logit-masking-is-a-pow-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1318",
+                           "file":  "rcpt-1318-a-two-tier-syntax-enforcement-sy-two-plane-cartridge.json",
+                           "bytes":  41755,
+                           "sha256":  "8aa573412c52e470149614c9e5ee454c2d0935006e31b61d8d1af12849ee5dda",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1318-a-two-tier-syntax-enforcement-sy-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1319",
+                           "file":  "rcpt-1319-hard-empirical-gating-vcs-0-two-plane-cartridge.json",
+                           "bytes":  40069,
+                           "sha256":  "0f9857662e44d9777353290f287c1ff866efe1e7c3a2cff62414d3d9fa3c9863",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1319-hard-empirical-gating-vcs-0-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1320",
+                           "file":  "rcpt-1320-tiered-retrieval-using-fts5-as-a-two-plane-cartridge.json",
+                           "bytes":  41155,
+                           "sha256":  "2ab8f3716220bf111e149e8bd74b4c598f2910a6fc7ededb00f0e0a65ea83e2c",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1320-tiered-retrieval-using-fts5-as-a-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1321",
+                           "file":  "rcpt-1321-decoupling-exact-match-retrieval-two-plane-cartridge.json",
+                           "bytes":  42540,
+                           "sha256":  "0255f9c4c4ca850892471501424f5cc0373af1660e07e00b964382f1b0b97129",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1321-decoupling-exact-match-retrieval-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1322",
+                           "file":  "rcpt-1322-a-two-tier-fts5-cached-neural-em-two-plane-cartridge.json",
+                           "bytes":  40211,
+                           "sha256":  "a2820a150d1b9acb1ba94d028a28b856489e3005687493307a6767ff8a79f4f0",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1322-a-two-tier-fts5-cached-neural-em-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1323",
+                           "file":  "rcpt-1323-local-embedding-recall-is-limite-two-plane-cartridge.json",
+                           "bytes":  40444,
+                           "sha256":  "2a2118e695c3ce2021621218245b3f63fa15aa4db54d2e9a1b0e0706256c6ea4",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1323-local-embedding-recall-is-limite-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1324",
+                           "file":  "rcpt-1324-deterministic-local-embedding-re-two-plane-cartridge.json",
+                           "bytes":  40543,
+                           "sha256":  "901875337ef67177a846f876043d2764c84c0a5a8e28a4a1a796cdf8cde144f1",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1324-deterministic-local-embedding-re-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1326",
+                           "file":  "rcpt-1326-a-sovereign-windows-execution-bo-two-plane-cartridge.json",
+                           "bytes":  40704,
+                           "sha256":  "9d53951f1d62c18c387c54c90835e9b1a62940a03e44e5ee5f999f4087d723db",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1326-a-sovereign-windows-execution-bo-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1326",
+                           "file":  "rcpt-1326-mobile-sensor-data-can-safely-dr-two-plane-cartridge.json",
+                           "bytes":  40765,
+                           "sha256":  "70482674e062981792e76e97e22af2c099313a7a8652dae9040b6fc0b697d8e7",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1326-mobile-sensor-data-can-safely-dr-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1326",
+                           "file":  "rcpt-1326-persistent-daemonization-elimina-two-plane-cartridge.json",
+                           "bytes":  42062,
+                           "sha256":  "6ae4513ca2a0f70ee488dceff79699f1d369f4d7b6bc6bee46c729a6dcd3362a",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1326-persistent-daemonization-elimina-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1327",
+                           "file":  "rcpt-1327-a-kernel-mode-minifilter-can-saf-two-plane-cartridge.json",
+                           "bytes":  42297,
+                           "sha256":  "1b58d4178cbe2644512883db5db5d79843da557ba705db74d1a42fc45cbb9c5e",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1327-a-kernel-mode-minifilter-can-saf-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1327",
+                           "file":  "rcpt-1327-multi-user-sensor-driven-physics-two-plane-cartridge.json",
+                           "bytes":  42511,
+                           "sha256":  "8e4bd7a008fc81632154f8245923866ebe1fb2b46294180e50e4193930493f25",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1327-multi-user-sensor-driven-physics-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1328",
+                           "file":  "rcpt-1328-a-two-tier-validation-system-usi-two-plane-cartridge.json",
+                           "bytes":  41351,
+                           "sha256":  "cc3bf95f6d62dbe75863ec79e2beb4b58b8fcc6086680bfc3fe0dc59227b3924",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1328-a-two-tier-validation-system-usi-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1328",
+                           "file":  "rcpt-1328-ridge-regularization-lambda-is-t-two-plane-cartridge.json",
+                           "bytes":  39833,
+                           "sha256":  "131cf96b61207897bf0e83dd5b8096c9cf54b3fef1b4c2980e49d7c482d718f6",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1328-ridge-regularization-lambda-is-t-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1330",
+                           "file":  "rcpt-1330-64-bit-fixed-point-integration-a-two-plane-cartridge.json",
+                           "bytes":  40181,
+                           "sha256":  "042d7eb31b41d6f5e2623d162ced6e9392d5ba0b29d4df7577acc837786131a6",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1330-64-bit-fixed-point-integration-a-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1330",
+                           "file":  "rcpt-1330-shared-memory-with-lock-free-rin-two-plane-cartridge.json",
+                           "bytes":  41957,
+                           "sha256":  "6a1f05bfc75f529a3fb1f970aafef3b79d9d0dcadb25e59343172c174fc36b29",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1330-shared-memory-with-lock-free-rin-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1331",
+                           "file":  "rcpt-1331-pre-execution-smt-solving-combin-two-plane-cartridge.json",
+                           "bytes":  40579,
+                           "sha256":  "1126a8546e9ee3bbe8512bc0732e9d4f7a5f6cbb81cb0d54864cd6ac486a0010",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1331-pre-execution-smt-solving-combin-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1332",
+                           "file":  "rcpt-1332-capability-based-subtraction-cap-two-plane-cartridge.json",
+                           "bytes":  41834,
+                           "sha256":  "5db5884d12474b611ecf0e09b238016547a4b2533f7218574c6545a48d3b2c6e",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1332-capability-based-subtraction-cap-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1333",
+                           "file":  "rcpt-1333-neuro-symbolic-safety-is-achieve-two-plane-cartridge.json",
+                           "bytes":  40682,
+                           "sha256":  "0d8bd97e1bc969fbb4c9c4ffa637e972cefb5aebb51e34b2d1b2b261a68ff3a0",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1333-neuro-symbolic-safety-is-achieve-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1333",
+                           "file":  "rcpt-1333-the-0x80131500-error-is-a-serial-two-plane-cartridge.json",
+                           "bytes":  41818,
+                           "sha256":  "c8f0e960b72d15f854c51b8a4b6a493d4ba2e46f60713bf734652a3c12058123",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1333-the-0x80131500-error-is-a-serial-two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1334",
+                           "file":  "rcpt-1334-isolation-by-construction-using--two-plane-cartridge.json",
+                           "bytes":  41238,
+                           "sha256":  "21114449dbf16685d4d22a430df0fc7d24ae294fcc7b88ac155f87ef06e9b0f0",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1334-isolation-by-construction-using--two-plane-cartridge"
+                       },
+                       {
+                           "rcpt":  "RCPT-1335",
+                           "file":  "rcpt-1335-symbolic-verification-in-agent-e-two-plane-cartridge.json",
+                           "bytes":  41953,
+                           "sha256":  "4a0eb73684bf3d76087b91ba96952054178bb833b68aff5953e87bd7e0e93809",
+                           "ruleCount":  0,
+                           "title":  "rcpt-1335-symbolic-verification-in-agent-e-two-plane-cartridge"
+                       }
+                   ]
+}

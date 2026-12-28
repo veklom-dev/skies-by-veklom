@@ -1,0 +1,15 @@
+{
+  "name": "veklom-skies-compliance-gate",
+  "version": "0.1.0",
+  "description": "Preflight Canadian PII masking, isolated SQL dry-runs, receipt verification, and signed policy attestations through Skies MCP.",
+  "author": {
+    "name": "VEKLOM"
+  },
+  "keywords": [
+    "mcp",
+    "privacy",
+    "sql-sandbox",
+    "governance",
+    "canada"
+  ]
+}

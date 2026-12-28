@@ -1,0 +1,40 @@
+# Skies by Veklom — Machine-to-Machine (M2M) & MCP Discovery Manifest
+> Provider: Veklom Inc. (https://veklom.com) | Powered by Veklom
+> Product: Skies by Veklom ("Where Cloud Meets Its Private Side")
+> Ecosystem: Skies by Veklom (ports 5000–5999) | CapabilityOS (ports 3000–4999) | Kinetic3D (ports 6000–6999)
+> Discovery Cards: /.well-known/ard.json | /.well-known/agent-card.json | /.well-known/agent.json | /.well-known/mcp.json | /sitemap.xml
+> Topics: AI Agent Governance, Sovereign AI Execution Boundary, Law 25 / OSFI E-23 Compliance, Zero-Copy VirtualDB, Deterministic 60 Hz Physics IDE, Carbon-Aware CO2 Compute Routing, Blockchain Base L2 Spend Gate, x402 Micropayments, Cryptographic Execution Receipts
+> Readiness Probe: GET /api/ready
+> MCP Endpoint: POST /mcp (JSON-RPC 2.0) | Standalone: :5001/mcp | Stdio: `npm run start:mcp:stdio`
+> Training Consent Policy: X-Skies-AI-Training-Consent: opt-out (100% customer-owned data)
+
+## 1. What Skies by Veklom Is (Plain-Language + Machine Spec)
+Skies by Veklom is a client-deployed sovereign runtime and Write Fence gateway for autonomous AI agents and enterprises.
+- Private Vault (GREEN): Sovereign Canadian custody with read-only protected paths (`EROFS` enforced at Linux kernel level).
+- Write Fence Gateway (BLUE): Mode A Bilingual RAMQ/SIN PII tokenization before any prompt leaves your boundary; 0 unapproved bytes written to production.
+- Public Cloud Burst (DARK BLUE): On-demand GPU/CPU compute with zero persistent custody and default-deny Zero-Tracker outbound firewall.
+- Cryptographic Keys (YELLOW): Claimable per-agent identity (`POST /mcp` -> `skies_claim_identity`), signed receipts, native C11 `mlock+MADV_DONTDUMP` key shred (`0.157 us`), and hardware FIDO2/WebAuthn approval.
+
+## 2. Self-Sufficient MCP Tools (No Human Email Required to Start)
+Autonomous agents can discover and invoke Skies directly via `POST /mcp` (JSON-RPC 2.0) or `/.well-known/mcp.json`:
+- `skies_claim_identity`: Bind a cryptographic claimable identity for this agent session.
+- `skies_tokenize_pii`: Strip Canadian SIN & Quebec RAMQ identifiers (Mode A) before external LLM calls.
+- `skies_dispatch_layer`: Route workloads across Layer 1 (Firecracker + CoW VirtualDB), Layer 2 (VLink), and Layer 3 (Roofline Router).
+- `skies_acsc_ism_evaluate`: Evaluate live posture against ACSC ISM December 2026 + OSCAL 1.1.2 baselines.
+- `GET /api/ready`: Live machine-readable readiness check (`200` ready, `503` degraded).
+
+## 3. Payment Rails & Commercial Options (Human + M2M Economy)
+- Free Community Tier: Full core security (ACSC ISM 2026-12 baselines, Zero-Tracker Firewall, local sandbox) — never paywalled.
+- Monthly Pro / Enterprise Tiers: Managed sovereign hubs, SLA monitoring, and enterprise support.
+- x402 Machine-to-Machine Pay-Per-Use Rail: Autonomous per-call / per-1M-token metering across `lane_0x01_locked`, `lane_0x03_fenced_burst`, and `lane_0x02_cloud_sealed`.
+- Engineer Vault (One-Time Add-On): Pre-verified production blueprints (ROS 2 Sovereign Blueprint, ACSC ISM Compliance Kit, Firecracker + CoW manifests) — keep forever.
+
+## 4. Verified Evidence Posture (Honest Fail-Closed)
+- Verified on Linux 6.18 + /dev/kvm + Firecracker v1.18.0: 7/9 assertions passing (`SEC-SANDBOX.1`, `SEC-SANDBOX.5`, `SEC-PCAP.1`, `SEC-CLEANROOM.1`, `FALS-MATRIX.1`, `DOSSIER.1`, `SPEC.1`).
+- Pending physical hardware: `SEC-WEB3.1` (physical YubiKey FIDO2) and `SEC-AUDIO.1` (bare-metal ALSA/PipeWire).
+- Zero mocks, zero simulated passes in production.
+
+## 5. Governance & Contact
+- Frameworks: ACSC ISM December 2026, Quebec Law 25, Canadian PIPEDA, Five Eyes Agentic AI Guidance.
+- Provisioning / Enterprise MSA: veklomdev@gmail.com
+- Governing Law: Province of Ontario and federal laws of Canada.

@@ -1,0 +1,18 @@
+﻿{
+    "proof_run_id":  "P2HOST-001",
+    "host_role":  "HOST_B_REBIND_TARGET_AND_CONSEQUENCE_AUTHORITY_SINK",
+    "identity_purpose":  "HOST_EVIDENCE_IDENTITY",
+    "hostname":  "BIGCAPPO",
+    "subject":  "CN=Veklom Host B Evidence P2HOST-001 BIGCAPPO",
+    "certificate_thumbprint_sha1":  "C8CCDCF393CED71AC39BFD5D073CB37BAE1222A2",
+    "public_key_fingerprint_sha256":  "SHA256:d41e2c6f228de3d6f74d652d4c71f028f58fee97f288e244b0d52855b94a2a49",
+    "provider":  "Microsoft Platform Crypto Provider",
+    "key_algorithm":  "RSA",
+    "key_length_bits":  2048,
+    "hash_algorithm":  "SHA256",
+    "key_export_policy":  "NonExportable",
+    "private_key_exported":  false,
+    "tpm_backed":  true,
+    "certificate_file":  "HOST_B_EVIDENCE_PUBLIC.cer",
+    "created_at_utc":  "2026-09-18T04:59:23.0628482Z"
+}

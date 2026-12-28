@@ -1,0 +1,52 @@
+{
+    "supervisorPid":  9448,
+    "sealGateVerified":  true,
+    "updatedUtc":  "2026-12-28T18:27:27Z",
+    "services":  {
+                     "skies":  {
+                                   "port":  5000,
+                                   "pid":  40512,
+                                   "alive":  true,
+                                   "status":  "RUNNING",
+                                   "starts":  2,
+                                   "consecutiveFailures":  0,
+                                   "lastStartUtc":  "2026-12-28T17:09:47Z"
+                               },
+                     "kinetic3d":  {
+                                       "port":  6000,
+                                       "pid":  14976,
+                                       "alive":  true,
+                                       "status":  "RUNNING",
+                                       "starts":  1,
+                                       "consecutiveFailures":  0,
+                                       "lastStartUtc":  "2026-12-27T20:40:38Z"
+                                   },
+                     "raftslab":  {
+                                      "port":  8100,
+                                      "pid":  15092,
+                                      "alive":  true,
+                                      "status":  "RUNNING",
+                                      "starts":  1,
+                                      "consecutiveFailures":  0,
+                                      "lastStartUtc":  "2026-12-27T20:40:38Z"
+                                  },
+                     "vgpu-fabric-os":  {
+                                            "port":  8300,
+                                            "pid":  15180,
+                                            "alive":  true,
+                                            "status":  "RUNNING",
+                                            "starts":  1,
+                                            "consecutiveFailures":  0,
+                                            "lastStartUtc":  "2026-12-27T20:40:38Z"
+                                        },
+                     "cloudflared":  {
+                                         "port":  0,
+                                         "pid":  27188,
+                                         "alive":  true,
+                                         "status":  "RUNNING",
+                                         "starts":  7,
+                                         "consecutiveFailures":  0,
+                                         "lastStartUtc":  "2026-12-28T13:49:07Z"
+                                     }
+                 }
+}

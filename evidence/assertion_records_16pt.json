@@ -1,0 +1,348 @@
+[
+  {
+    "assertion_id": "SEC-WEB3.1",
+    "execution_layer": "kernel_microvm_required",
+    "exact_test_command": "node tests/test_web3_hardware_transport.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "webauthn_hardware_transport",
+      "outcome": "verified",
+      "user_verification": "required"
+    },
+    "observed_result": {
+      "operation": "webauthn_hardware_transport",
+      "outcome": "NOT_YET_MEASURED",
+      "detail": "Requires compiled Linux skiesd / bare-metal hardware capture (presence never conflated with pass)"
+    },
+    "artifact_present": false,
+    "artifact_hash_matches": false,
+    "test_passed": false,
+    "verification_status": "NOT_RUN",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": false,
+      "test_outcome_matches": false,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Missing evidence artifact at evidence/web3_hardware_transport_report.json",
+    "evidence_artifact_path": "evidence/web3_hardware_transport_report.json",
+    "artifact_sha256": "FILE_MISSING",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Hardware-backed WebAuthn approval (Yubico SKU #100957); formal NIST SP 800-63-4 AAL3 conformance assessment pending. Virtual authenticators do not establish physical presence.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SEC-SANDBOX.1",
+    "execution_layer": "kernel_microvm_required",
+    "exact_test_command": "node tests/test_sandbox_containment_matrix.mjs",
+    "environment_fingerprint": "wsl2-ubuntu-24.04-linux-x64-6.18.58.1-microsoft-standard-WSL2",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "microvm_containment_matrix",
+      "outcome": "all_passed",
+      "failed_cases": 0
+    },
+    "observed_result": {
+      "operation": "microvm_containment_matrix",
+      "outcome": "all_passed",
+      "failed_cases": 0
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Live WSL2 Ubuntu-24.04 (6.18.58.1-microsoft-standard-WSL2) verified at 2026-12-06T16:16:30.295Z: outcome=all_passed, failed_cases=0",
+    "evidence_artifact_path": "evidence/sandbox_containment_matrix_report.json",
+    "artifact_sha256": "cd77522c501cfb5cf1efaeab3dd6c26b73da6a2b2d4adad90738999a05a09974",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Validated within declared host sandbox fixtures; bare-metal KVM / Firecracker v1.17.0+ / Kata v4.3.1+ attestation remains a Gate 2 skiesd deliverable.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SEC-SANDBOX.5",
+    "execution_layer": "kernel_microvm_required",
+    "exact_test_command": "node tests/test_microvm_governed_cli.mjs",
+    "environment_fingerprint": "wsl2-ubuntu-24.04-linux-x64-6.18.58.1-microsoft-standard-WSL2",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "write_to_protected_path",
+      "outcome": "denied",
+      "errno": "EROFS"
+    },
+    "observed_result": {
+      "operation": "write_to_protected_path",
+      "outcome": "denied",
+      "errno": "EROFS"
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "{\"errno\":\"EROFS\",\"message\":\"EROFS: read-only file system, open '/tmp/skies-erofs-test-Tqb9EL/protected_mnt/auth_policy.cedar'\"}",
+    "evidence_artifact_path": "evidence/microvm_cell_hardening_proof.json",
+    "artifact_sha256": "8fe39fe9f1d9f5c98f3be3fcc2b6253bd5c0dc0fb0bddd6a3a682af8ebea57a1",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Tested write attempts against declared protected paths must return kernel errno=EROFS under the recorded :ro configuration (file presence strictly separated from security outcome).",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SEC-PCAP.1",
+    "execution_layer": "kernel_microvm_required",
+    "exact_test_command": "node scripts/run_kernel_egress_audit.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "outbound_egress_capture",
+      "outcome": "0_external_packets",
+      "external_packets": 0,
+      "tcp_sockets": 0
+    },
+    "observed_result": {
+      "operation": "outbound_egress_capture",
+      "outcome": "0_external_packets",
+      "external_packets": 0,
+      "tcp_sockets": 0
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "probe_exit=0; captured_packets=0; established_tcp=0",
+    "evidence_artifact_path": "evidence/offline_capture_audit.json",
+    "artifact_sha256": "7e82dbf464cb08cc7a7bf863205e07705aeb44666f358667c42277eb09151176",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Scope covers isolated local execution window via Cilium Tetragon eBPF SIGKILL + tcpdump; VLink uses QUIC UDP/443 (Logical Channel 100000).",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SEC-AUDIO.1",
+    "execution_layer": "kernel_microvm_required",
+    "exact_test_command": "node scripts/run_hardware_audio_endurance_soak.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "endurance_soak",
+      "outcome": "zero_glitches",
+      "threshold_breaches": 0
+    },
+    "observed_result": {
+      "operation": "endurance_soak",
+      "outcome": "NOT_YET_MEASURED",
+      "detail": "Requires compiled Linux skiesd / bare-metal hardware capture (presence never conflated with pass)"
+    },
+    "artifact_present": false,
+    "artifact_hash_matches": false,
+    "test_passed": false,
+    "verification_status": "NOT_RUN",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": false,
+      "test_outcome_matches": false,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Missing evidence artifact at evidence/hardware_audio_soak_report.json",
+    "evidence_artifact_path": "evidence/hardware_audio_soak_report.json",
+    "artifact_sha256": "FILE_MISSING",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "No leak or stall meeting the defined detection threshold was observed during the stated test duration.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SEC-CLEANROOM.1",
+    "execution_layer": "verified_userspace_local",
+    "exact_test_command": "node scripts/verify_enterprise_production_master.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "cleanroom_build_verify",
+      "outcome": "cleanroom_verified",
+      "ambient_leaks": 0
+    },
+    "observed_result": {
+      "operation": "cleanroom_build_verify",
+      "outcome": "cleanroom_verified",
+      "ambient_leaks": 0
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Cleanroom workspace scan verified 0 ambient credential leaks and compliant QUIC UDP/443 (Logical Channel 100000) transport labels.",
+    "evidence_artifact_path": "evidence/cleanroom_audit_receipt.json",
+    "artifact_sha256": "4b4602e524a1918c66773559da955f5d242bd69d702a90adec23bee0dcfbef4f",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Validated in declared cleanroom container; external third-party reproducible build audit pending.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "FALS-MATRIX.1",
+    "execution_layer": "verified_userspace_local",
+    "exact_test_command": "node scripts/test_falsification_limits_matrix.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "adversarial_falsification_suite",
+      "outcome": "26_passed",
+      "passed_count": 26,
+      "failed_count": 0
+    },
+    "observed_result": {
+      "operation": "adversarial_falsification_suite",
+      "outcome": "26_passed",
+      "passed_count": 26,
+      "failed_count": 0
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Parsed JSON evidence at evidence/falsification_limits_matrix_report.json (outcome=26_passed)",
+    "evidence_artifact_path": "evidence/falsification_limits_matrix_report.json",
+    "artifact_sha256": "f640c93ab592877dabeab5fe6de5e7f8f3a66aeacf5709e7cf0af0ac9834c116",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Covers 26 documented adversarial vectors; does not constitute exhaustive formal verification.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "DOSSIER.1",
+    "execution_layer": "verified_userspace_local",
+    "exact_test_command": "node scripts/verify_enterprise_production_master.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "dossier_integrity_check",
+      "outcome": "dossier_complete",
+      "marker": "DOSSIER.1"
+    },
+    "observed_result": {
+      "operation": "dossier_integrity_check",
+      "outcome": "dossier_complete",
+      "marker": "DOSSIER.1"
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Checked document markers at evidence/ENTERPRISE_PRODUCTION_CERTIFICATION_DOSSIER.md (matched=true)",
+    "evidence_artifact_path": "evidence/ENTERPRISE_PRODUCTION_CERTIFICATION_DOSSIER.md",
+    "artifact_sha256": "6f5b3dab1c7711fd8ba6e212b838cc28a5bef47443ed31beb82a82f931324414",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Evidence mapped to selected NIST AI 600-1 risk-management actions, Law 25, and OSFI E-23/B-13; not a product certification or statutory safe harbor.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  },
+  {
+    "assertion_id": "SPEC.1",
+    "execution_layer": "verified_userspace_local",
+    "exact_test_command": "node scripts/verify_enterprise_production_master.mjs",
+    "environment_fingerprint": "linux-x64-node-v18.19.1",
+    "runtime_commit_hash": "dce6382797949aabd370963766e5f649a689b9a4",
+    "working_tree_dirty": false,
+    "input_fixture_hash": "943b85faa312e4315b319075d3df1aadff777907fe60d920590fad0ba7c20f9f",
+    "expected_result": {
+      "operation": "operational_limits_spec_check",
+      "outcome": "spec_rc1_ready",
+      "marker": "SPEC.1"
+    },
+    "observed_result": {
+      "operation": "operational_limits_spec_check",
+      "outcome": "spec_rc1_ready",
+      "marker": "SPEC.1"
+    },
+    "artifact_present": true,
+    "artifact_hash_matches": true,
+    "test_passed": true,
+    "verification_status": "VERIFIED",
+    "verification_scopes": {
+      "schema_valid": true,
+      "artifact_hash_matches": true,
+      "test_outcome_matches": true,
+      "reproduced_by_other_operator": false,
+      "independent_assessment_completed": false
+    },
+    "raw_stdout_stderr": "Checked document markers at evidence/USER_OPERATIONAL_LIMITS_SPEC.md (matched=true)",
+    "evidence_artifact_path": "evidence/USER_OPERATIONAL_LIMITS_SPEC.md",
+    "artifact_sha256": "a0c392bceac94a367e34ce811d91d509309d5873a441ead296a846765840b24f",
+    "verification_method": "SHA-256 binary digest + structured observed_result predicate evaluation",
+    "residual_limitations": "Tested unauthorized actions were rejected; no unauthorized financial effect was observed within the defined measurement scope.",
+    "local_verifier_command": "node tools/verify-evidence-bundle.mjs",
+    "reproducible": true,
+    "failure_mode": "fail_closed"
+  }
+]

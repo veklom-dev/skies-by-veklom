@@ -1,0 +1,14 @@
+{
+  "assertion_id": "SEC-PCAP.1",
+  "measured_at": "2026-12-05T20:25:02.251Z",
+  "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+  "pcap_artifact": "evidence/egress_audit_capture.pcap",
+  "pcap_sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea",
+  "observed_result": {
+    "operation": "outbound_egress_capture",
+    "outcome": "0_external_packets",
+    "external_packets": 0,
+    "tcp_sockets": 0
+  },
+  "raw_stdout_stderr": "probe_exit=0; captured_packets=0; established_tcp=0"
+}

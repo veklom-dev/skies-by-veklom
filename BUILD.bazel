@@ -1,0 +1,39 @@
+# Skies by Veklom — Hermetic Bazel Cleanroom Verification Targets
+# Enforces deterministic, zero-network-egress evidence generation for:
+#   - HERMETIC.1    (Cleanroom reproducibility & zero secret-leak check)
+#   - FALS-MATRIX.1 (26 adversarial falsification passes verifying O(1) key-shred wipe)
+#   - DOSSIER.1     (Law 25 / AMF / OSFI E-23 & B-13 certification dossier)
+#   - SPEC.1        (Formal user operational limits spec synced to UI safety caps)
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "engine_sources",
+    srcs = glob([
+        "src/engine/**/*.ts",
+        "src/cli/**/*.ts",
+        "scripts/*.mjs",
+        "package.json",
+        "tsconfig.json",
+        "flake.nix",
+    ]),
+)
+
+genrule(
+    name = "fals_matrix_1",
+    srcs = [":engine_sources"],
+    outs = ["evidence/falsification_limits_matrix_report.json"],
+    cmd = "node scripts/test_falsification_limits_matrix.mjs --out $@",
+    tags = ["hermetic", "no-network", "local"],
+)
+
+genrule(
+    name = "master_certification_evidence",
+    srcs = [":engine_sources"],
+    outs = [
+        "evidence/ENTERPRISE_PRODUCTION_CERTIFICATION_DOSSIER.md",
+        "evidence/USER_OPERATIONAL_LIMITS_SPEC.md",
+    ],
+    cmd = "node scripts/verify_enterprise_production_master.mjs --dossier $(location evidence/ENTERPRISE_PRODUCTION_CERTIFICATION_DOSSIER.md) --spec $(location evidence/USER_OPERATIONAL_LIMITS_SPEC.md)",
+    tags = ["hermetic", "no-network", "local"],
+)

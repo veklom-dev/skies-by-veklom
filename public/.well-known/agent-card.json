@@ -1,0 +1,30 @@
+{
+  "name": "VEKLOM Governed Execution Agent",
+  "description": "Decouples AI reasoning from execution authority using single-use permits, zero-copy VirtualDB sandboxing, Law 25 PII protection, and offline-verifiable Ed25519 receipts.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://veklom.com/.well-known/mcp.json",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "virtualdb-readonly-sandbox",
+      "name": "VirtualDB Read-Only Sandbox",
+      "description": "Executes isolated read-only database queries with 0 bytes mutated on source disk."
+    },
+    {
+      "id": "law25-pii-redaction",
+      "name": "Canadian Law 25 PII Boundary",
+      "description": "Scrubs PII and seals append-only Montreal ca-central-1 audit receipts before cloud AI calls."
+    }
+  ]
+}

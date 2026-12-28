@@ -1,0 +1,105 @@
+name: Redis Lock Latency & Packet Drop CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      strategy:
+        description: 'Redis lock strategy to benchmark'
+        required: false
+        default: 'evalsha_legacy'
+      loss_rate:
+        description: 'Simulated packet loss ratio'
+        required: false
+        default: '0.30'
+
+jobs:
+  redis-load-and-latency-gate:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python Redis client
+        run: pip install redis
+
+      - name: Run 30% packet-loss & Redis lock contention load test
+        id: loadtest
+        continue-on-error: true
+        run: |
+          python scripts/redis_load_test.py \
+            --redis-url redis://localhost:6379/0 \
+            --strategy "${{ github.event.inputs.strategy || 'evalsha_legacy' }}" \
+            --concurrency 64 \
+            --iterations 25 \
+            --loss-rate "${{ github.event.inputs.loss_rate || '0.30' }}" \
+            --p99-threshold-ms 2.0 \
+            --output telemetry-dropped-packets.json
+
+      - name: Evaluate P99 latency gate (>2.0 ms)
+        id: eval_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          data = json.load(open("telemetry-dropped-packets.json"))
+          m = data["metrics"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"p99_ms={m['p99_latency_ms']}\n")
+              fh.write(f"dropped_count={m['dropped_packet_count']}\n")
+              fh.write(f"breached={'true' if m['threshold_breached'] else 'false'}\n")
+          PY
+
+      - name: Upload JSON dropped-packet telemetry artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telemetry-dropped-packets-json
+          path: telemetry-dropped-packets.json
+
+      - name: Notify engineering team via email if P99 > 2ms
+        if: steps.eval_gate.outputs.breached == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_HOST }}
+          server_port: 587
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "[CRITICAL] Redis Lock P99 Latency Breach (${{ steps.eval_gate.outputs.p99_ms }} ms > 2.0 ms)"
+          to: eng-oncall@veklom.com,sre-alerts@veklom.com
+          from: ci-telemetry@veklom.com
+          body: |
+            Automated CI Load Test Failure — Skies by Veklom
+
+            P99 Latency Observed: ${{ steps.eval_gate.outputs.p99_ms }} ms (Threshold: 2.00 ms)
+            Dropped Packets Logged: ${{ steps.eval_gate.outputs.dropped_count }}
+            Commit SHA: ${{ github.sha }}
+            Workflow Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            Attached: telemetry-dropped-packets.json
+          attachments: telemetry-dropped-packets.json
+
+      - name: Fail CI job on P99 > 2ms threshold breach
+        if: steps.eval_gate.outputs.breached == 'true'
+        run: |
+          echo "Failing build: P99 latency ${{ steps.eval_gate.outputs.p99_ms }} ms exceeds 2.0 ms SLA."
+          exit 1

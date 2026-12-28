@@ -1,0 +1,36 @@
+# Australian Cyber Security Centre (ACSC) — Information Security Manual (ISM)
+# OSCAL 1.1.2 SECRET & TOP SECRET Baseline Manifest (v2026.09.4)
+# Canonical Source: https://www.cyber.gov.au/ism/oscal/v2026.09.4/
+#
+# Stored as machine-verifiable policy metadata for Skies by Veklom.
+# Full control IDs are indexed in src/engine/acscIsmComplianceEngine.ts.
+
+acsc_ism_baselines:
+  oscal_version: "1.1.2"
+  ism_version: "2026.09.4"
+  published: "2026-09-03T23:10:47.63884244Z"
+  authority: "Australian Cyber Security Centre (ACSC)"
+  canonical_catalog_url: "https://www.cyber.gov.au/ism/oscal/v2026.09.4/artifacts/ISM_catalog.json"
+  profiles:
+    secret:
+      uuid: "c6012c64-8c7c-41ec-b954-288124511891"
+      title: "Information security manual SECRET Baseline"
+      canonical_url: "https://www.cyber.gov.au/ism/oscal/v2026.09.4/artifacts/ISM_SECRET-baseline_profile.json"
+      principle_families:
+        - gov (14 principles: ism-principle-gov-01..14)
+        - ide (6 principles: ism-principle-ide-01..06)
+        - pro (20 principles: ism-principle-pro-01..20)
+        - det (5 principles: ism-principle-det-01..05)
+        - res (5 principles: ism-principle-res-01..05)
+        - rec (2 principles: ism-principle-rec-01..02)
+    top_secret:
+      uuid: "f0e4f1af-ff6e-4f49-8cdc-0223a94cec33"
+      title: "Information security manual TOP SECRET Baseline"
+      canonical_url: "https://www.cyber.gov.au/ism/oscal/v2026.09.4/artifacts/ISM_TOP_SECRET-baseline_profile.json"
+      principle_families:
+        - gov (14 principles: ism-principle-gov-01..14)
+        - ide (6 principles: ism-principle-ide-01..06)
+        - pro (20 principles: ism-principle-pro-01..20)
+        - det (5 principles: ism-principle-det-01..05)
+        - res (5 principles: ism-principle-res-01..05)
+        - rec (2 principles: ism-principle-rec-01..02)

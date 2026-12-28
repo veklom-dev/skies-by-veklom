@@ -1,0 +1,736 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VirtualDB & Veklom Consequence Gate REST API",
+    "version": "1.0.0",
+    "description": "High-assurance REST API specification for VirtualDB computational memory spaces, VeklomAuthorityGate.sol spend gate enforcement on Base L2 (Chain ID: 8453), vQL query processing, and optical vChip chromatic state capsule verification.",
+    "contact": {
+      "name": "Veklom Protocol Engineering",
+      "url": "https://veklom.com/os/computeless"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Local Substrate Gateway"
+    },
+    {
+      "url": "https://ais-dev-seatu7rvepm3lusjanqz7s-617968474214.us-west2.run.app",
+      "description": "Cloud Run Staging Gateway"
+    }
+  ],
+  "tags": [
+    {
+      "name": "vQL",
+      "description": "VirtualDB Query Language execution engine for off-chain Merkle memory trees"
+    },
+    {
+      "name": "SpendGate",
+      "description": "ERC-7579 session key spend gate policy validator (0.01 ETH ceiling, Base L2 Chain ID 8453)"
+    },
+    {
+      "name": "vChip",
+      "description": "Optical 17×17 chromatic M4 matrix state verification and air-gap compression"
+    },
+    {
+      "name": "ConsequenceFirewall",
+      "description": "Codex Verifier Protocol, anti-replay fencing, and irrevocable slashing sinks"
+    },
+    {
+      "name": "SubstrateTelemetry",
+      "description": "Microsecond latency metrics, SSE telemetry, and burst workload triggers"
+    }
+  ],
+  "paths": {
+    "/api/vql/query": {
+      "post": {
+        "tags": ["vQL"],
+        "summary": "Execute VirtualDB Query (vQL)",
+        "description": "Executes declarative vQL against the off-chain Merkle memory tree. Generates dual-state receipts (state_before, state_after, proof_hash) and computes deltaC transition.",
+        "operationId": "executeVqlQuery",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VqlQueryRequest"
+              },
+              "examples": {
+                "selectCapsules": {
+                  "summary": "Query active state capsules",
+                  "value": {
+                    "query": "SELECT * FROM state_capsules WHERE monotonic_epoch >= 104 ORDER BY monotonic_epoch DESC LIMIT 5",
+                    "verifyMerkleProof": true,
+                    "callerIdentity": "node_earth_ds_veklom"
+                  }
+                },
+                "insertLedger": {
+                  "summary": "Insert state commitment to ledger",
+                  "value": {
+                    "query": "INSERT INTO consequence_ledger (operation, delta_c, recipient) VALUES ('ESCROW_RELEASE', 1, '0x1Aed68edafC24cc936cFabEcF88012CdF5DA0601')",
+                    "verifyMerkleProof": true,
+                    "callerIdentity": "operator_admin_01"
+                  }
+                },
+                "explainInvariant": {
+                  "summary": "Explain anti-cheating invariant theorem",
+                  "value": {
+                    "query": "EXPLAIN INVARIANT AntiReplayFencing",
+                    "verifyMerkleProof": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Query executed successfully with cryptographic receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VqlQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid vQL syntax or unrecognized table reference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/spend-gate/evaluate": {
+      "post": {
+        "tags": ["SpendGate"],
+        "summary": "Evaluate Veklom Authority Spend Gate",
+        "description": "Evaluates an autonomous transaction against VeklomAuthorityGate.sol on Base L2. Enforces CallPolicy address whitelist, TimestampPolicy TTL lease, and GasPolicy 0.01 ETH ceiling.",
+        "operationId": "evaluateSpendGate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpendGateRequest"
+              },
+              "examples": {
+                "validEscrowCall": {
+                  "summary": "Compliant autonomous escrow call",
+                  "value": {
+                    "sessionKey": "0x7e44a91b2c8f0019e9841bbcefa04218903c719a",
+                    "targetContract": "0x1Aed68edafC24cc936cFabEcF88012CdF5DA0601",
+                    "functionSelector": "0x3b0a85bd",
+                    "requestedAmountEth": 0.002,
+                    "settlementToken": "USDC",
+                    "tokenAmountUsdc": 5.00,
+                    "monotonicEpoch": 1048590,
+                    "leaseDurationSec": 1800
+                  }
+                },
+                "ceilingExceeded": {
+                  "summary": "Excessive spend exceeding 0.01 ETH ceiling",
+                  "value": {
+                    "sessionKey": "0x7e44a91b2c8f0019e9841bbcefa04218903c719a",
+                    "targetContract": "0x1Aed68edafC24cc936cFabEcF88012CdF5DA0601",
+                    "functionSelector": "0x3b0a85bd",
+                    "requestedAmountEth": 0.05,
+                    "settlementToken": "USDC",
+                    "tokenAmountUsdc": 150.00,
+                    "monotonicEpoch": 1048590,
+                    "leaseDurationSec": 3600
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Spend gate authorized (Delta C = 1)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendGateResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required / Spend ceiling exceeded (Delta C = 0). Returns x402 challenge header.",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "x402 challenge specifying token, network, price, and sink"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendGateResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: Target contract disallowed by CallPolicy or session key expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendGateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vchip/verify": {
+      "post": {
+        "tags": ["vChip"],
+        "summary": "Verify vChip Optical State Capsule",
+        "description": "Verifies 17×17 chromatic M4 optical matrix payload (289 modules, 82 functional, 207 CMYK data nibbles). Confirms SHA-256 state root anchoring with benchmarked ~28.4µs latency.",
+        "operationId": "verifyVchipCapsule",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VchipVerifyRequest"
+              },
+              "examples": {
+                "standardCapsule": {
+                  "summary": "Verify vault epoch state capsule",
+                  "value": {
+                    "capsuleId": "cap_veklom_epoch_104",
+                    "seed": "seed_veklom_vault_epoch_104",
+                    "expectedStateRoot": "0x3b0a85bd6024544a072ddf06d31b0f292f8bf52884772a148a5b0d78bacd9fc1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "vChip capsule verified successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VchipVerifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Checksum or parity mismatch across CMYK modules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/firewall/status": {
+      "get": {
+        "tags": ["ConsequenceFirewall"],
+        "summary": "Get Consequence Firewall Status",
+        "description": "Returns current defense metrics, active auto-guard state, repelled threats count, and Base L2 contract sink.",
+        "operationId": "getFirewallStatus",
+        "responses": {
+          "200": {
+            "description": "Current firewall operational state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirewallStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/firewall/evaluate": {
+      "post": {
+        "tags": ["ConsequenceFirewall"],
+        "summary": "Evaluate Single-Use Permit at Storage Sink",
+        "description": "Evaluates incoming permit against APPLIED_PERMITS, monotonic epoch, and node revocation.",
+        "operationId": "evaluatePermit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PermitPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Permit evaluated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirewallEvaluationResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/firewall/test-replay": {
+      "post": {
+        "tags": ["ConsequenceFirewall"],
+        "summary": "Test Anti-Replay Invariant",
+        "description": "Executes initial permit (Delta C = 1), then replays exact same permit to prove DENY_REPLAYED_OPERATION (Delta C = 0).",
+        "operationId": "testReplayDefense",
+        "responses": {
+          "200": {
+            "description": "Replay defense verification proof",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayTestResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/firewall/vnp-probes": {
+      "get": {
+        "tags": ["ConsequenceFirewall"],
+        "summary": "RFC 8762 STAMP Probes with MAD Metrology",
+        "description": "Returns 5 global vantage points evaluated with Median Absolute Deviation (50% breakdown point) to filter localized BGP route-leaks.",
+        "operationId": "getVnpProbes",
+        "responses": {
+          "200": {
+            "description": "Statistical latency evaluation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VnpProbesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/firewall/slashing": {
+      "get": {
+        "tags": ["ConsequenceFirewall"],
+        "summary": "Irrevocable On-Chain Slashing Events",
+        "description": "Returns cryptographic evidence receipts of SLA breaches penalized via VeklomAuthorityGate.sol on Base L2.",
+        "operationId": "getSlashingEvents",
+        "responses": {
+          "200": {
+            "description": "List of on-chain slashing events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlashingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/substrate/metrics": {
+      "get": {
+        "tags": ["SubstrateTelemetry"],
+        "summary": "Substrate Telemetry Snapshot",
+        "description": "Returns instant microsecond latency, ops/sec throughput, locality ratio, and active threads.",
+        "operationId": "getSubstrateMetrics",
+        "responses": {
+          "200": {
+            "description": "Current telemetry snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/substrate/burst": {
+      "post": {
+        "tags": ["SubstrateTelemetry"],
+        "summary": "Trigger Workload Burst",
+        "description": "Injects an elevated burst workload to benchmark throughput and latency under stress.",
+        "operationId": "triggerBurst",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "durationSec": {
+                    "type": "integer",
+                    "default": 5,
+                    "minimum": 1,
+                    "maximum": 30
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Burst scheduled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" },
+                    "burstActiveUntil": { "type": "string", "format": "date-time" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "tags": ["SubstrateTelemetry"],
+        "summary": "Download OpenAPI 3.1.0 Specification",
+        "description": "Returns this full machine-readable OpenAPI specification.",
+        "operationId": "getOpenApiSpec",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON Specification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "VqlQueryRequest": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "vQL query string (SELECT, INSERT, EXPLAIN, SHOW)",
+            "example": "SELECT * FROM state_capsules WHERE monotonic_epoch >= 104"
+          },
+          "epoch": {
+            "type": "integer",
+            "description": "Explicit monotonic epoch boundary",
+            "example": 1048590
+          },
+          "verifyMerkleProof": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to verify inclusion proof against Base L2 root"
+          },
+          "callerIdentity": {
+            "type": "string",
+            "default": "node_earth_ds_veklom",
+            "description": "Logical caller identity requesting query execution"
+          }
+        }
+      },
+      "VqlQueryResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "query": { "type": "string" },
+          "action": { "type": "string", "enum": ["SELECT", "INSERT", "EXPLAIN", "SHOW"] },
+          "rowCount": { "type": "integer" },
+          "rows": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "dualStateReceipt": {
+            "type": "object",
+            "properties": {
+              "stateBefore": { "type": "string" },
+              "stateAfter": { "type": "string" },
+              "merkleRoot": { "type": "string" },
+              "monotonicEpoch": { "type": "integer" },
+              "deltaC": { "type": "integer", "enum": [0, 1] },
+              "proofHash": { "type": "string" }
+            }
+          },
+          "executionTimeUs": { "type": "number", "example": 32.4 },
+          "merkleRoot": { "type": "string" },
+          "contractSink": { "type": "string" }
+        }
+      },
+      "SpendGateRequest": {
+        "type": "object",
+        "required": ["sessionKey", "targetContract", "functionSelector", "requestedAmountEth"],
+        "properties": {
+          "sessionKey": {
+            "type": "string",
+            "description": "ERC-7579 ephemeral session key address",
+            "example": "0x7e44a91b2c8f0019e9841bbcefa04218903c719a"
+          },
+          "targetContract": {
+            "type": "string",
+            "description": "Destination contract (must be on CallPolicy allowlist)",
+            "example": "0x1Aed68edafC24cc936cFabEcF88012CdF5DA0601"
+          },
+          "functionSelector": {
+            "type": "string",
+            "description": "4-byte function signature (e.g. 0x3b0a85bd)",
+            "example": "0x3b0a85bd"
+          },
+          "requestedAmountEth": {
+            "type": "number",
+            "description": "ETH gas and execution budget (capped at 0.01 ETH ceiling)",
+            "example": 0.002
+          },
+          "settlementToken": {
+            "type": "string",
+            "enum": ["USDC", "WETH"],
+            "default": "USDC"
+          },
+          "tokenAmountUsdc": {
+            "type": "number",
+            "example": 5.00
+          },
+          "monotonicEpoch": {
+            "type": "integer",
+            "example": 1048590
+          },
+          "leaseDurationSec": {
+            "type": "integer",
+            "default": 3600,
+            "description": "TimestampPolicy TTL expiration (60s to 3600s)"
+          }
+        }
+      },
+      "SpendGateResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "ALLOW_SPEND_AUTHORIZED",
+              "DENY_SPEND_CEILING_EXCEEDED",
+              "DENY_UNAUTHORIZED_TARGET",
+              "DENY_LEASE_EXPIRED"
+            ]
+          },
+          "deltaC": { "type": "integer", "enum": [0, 1] },
+          "gasCeilingEth": { "type": "number", "example": 0.01 },
+          "spendUsedEth": { "type": "number" },
+          "remainingBudgetEth": { "type": "number" },
+          "targetContract": { "type": "string" },
+          "contractSink": { "type": "string" },
+          "proofHash": { "type": "string" },
+          "x402Header": { "type": "string" },
+          "humanMessage": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "VchipVerifyRequest": {
+        "type": "object",
+        "required": ["seed"],
+        "properties": {
+          "capsuleId": {
+            "type": "string",
+            "default": "cap_veklom_epoch_104"
+          },
+          "seed": {
+            "type": "string",
+            "description": "Entropy seed generating the 17x17 chromatic grid",
+            "example": "seed_veklom_vault_epoch_104"
+          },
+          "expectedStateRoot": {
+            "type": "string",
+            "description": "32-byte SHA-256 Merkle root to anchor",
+            "example": "0x3b0a85bd6024544a072ddf06d31b0f292f8bf52884772a148a5b0d78bacd9fc1"
+          }
+        }
+      },
+      "VchipVerifyResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "verified": { "type": "boolean" },
+          "capsuleId": { "type": "string" },
+          "seed": { "type": "string" },
+          "stateRoot": { "type": "string" },
+          "latencyUs": { "type": "number", "example": 28.4 },
+          "moduleCount": { "type": "integer", "example": 289 },
+          "functionalModuleCount": { "type": "integer", "example": 82 },
+          "dataModuleCount": { "type": "integer", "example": 207 },
+          "opticalMultiplier": { "type": "string", "example": "2.33x (2 bits/mod)" },
+          "compressionRatio": { "type": "string", "example": "4.12x" },
+          "effectivePayloadBytes": { "type": "integer", "example": 60 },
+          "invariant": { "type": "string", "example": "DELTA_C_ZERO (Storage Unmutated)" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "PermitPayload": {
+        "type": "object",
+        "required": ["executionId", "operationId", "monotonicEpoch", "callerIdentity", "signature", "payloadHash"],
+        "properties": {
+          "executionId": { "type": "string" },
+          "operationId": { "type": "string" },
+          "monotonicEpoch": { "type": "integer" },
+          "callerIdentity": { "type": "string" },
+          "signature": { "type": "string" },
+          "payloadHash": { "type": "string" },
+          "requestedMemoryKb": { "type": "number", "default": 128 },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "FirewallEvaluationResult": {
+        "type": "object",
+        "properties": {
+          "executionId": { "type": "string" },
+          "verdict": { "type": "string" },
+          "deltaC": { "type": "integer" },
+          "humanMessage": { "type": "string" },
+          "technicalDetails": { "type": "string" },
+          "proofHash": { "type": "string" },
+          "latencyUs": { "type": "number" },
+          "contractSink": { "type": "string" }
+        }
+      },
+      "FirewallStatusResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "autoGuardActive": { "type": "boolean" },
+              "contractSink": { "type": "string" },
+              "smartContract": { "type": "string" },
+              "currentMonotonicEpoch": { "type": "integer" },
+              "appliedPermitsCount": { "type": "integer" },
+              "stats": {
+                "type": "object",
+                "properties": {
+                  "totalAttacksRepelled": { "type": "integer" },
+                  "doubleSpendsBlocked": { "type": "integer" },
+                  "compromisedKeysDeflected": { "type": "integer" },
+                  "memoryLeaksContained": { "type": "integer" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ReplayTestResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "testDescription": { "type": "string" },
+          "firstSubmission": { "type": "object" },
+          "secondSubmission": { "type": "object" },
+          "invariantProven": { "type": "string" }
+        }
+      },
+      "VnpProbesResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "protocol": { "type": "string" },
+          "ecmpIngestionVantages": { "type": "integer" },
+          "summary": { "type": "object" },
+          "probes": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "SlashingResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "smartContract": { "type": "string" },
+          "contractAddress": { "type": "string" },
+          "bondedStakeRequirementUsdc": { "type": "number" },
+          "slashingEvents": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "MetricsResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "latencyUs": { "type": "number" },
+              "throughputOps": { "type": "integer" },
+              "localityRatioPct": { "type": "number" },
+              "activeThreads": { "type": "number" },
+              "monotonicEpoch": { "type": "integer" },
+              "stateDigest": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "default": false },
+          "error": { "type": "string" },
+          "details": { "type": "string" },
+          "deltaC": { "type": "integer", "default": 0 }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "Erc7579SessionKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Session-Key-Signature",
+        "description": "ERC-7579 session key off-chain authorization signature"
+      },
+      "Ed25519Signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Substrate-Ed25519-Sig",
+        "description": "Physical host Ed25519 node attestation signature"
+      }
+    }
+  }
+}

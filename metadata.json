@@ -1,0 +1,6 @@
+{
+  "name": "RewindAI-Dev Sovereign Engine",
+  "description": "Zero-access Firecracker microVM execution control plane, 3-door post-quantum cryptography vault, vChip/VirtualDB/vGPU fabric, and complete architectural blueprints studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

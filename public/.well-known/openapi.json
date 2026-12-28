@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Veklom / SKIES Sovereign API Family Catalog",
+    "version": "1.3.0",
+    "summary": "Standalone OpenAPI 3.1 + M2M + llms.txt + Hardened WebMCP catalog 1:1 aligned with veklom WSL CLI."
+  },
+  "servers": [
+    { "url": "https://ca-yul-02.qix.veklom.ca", "description": "Quebec Primary Sovereign Bare Metal (QIX)" },
+    { "url": "http://127.0.0.1:8092", "description": "Canonical Local Locker Phycer Listener (:3000/:8000 forbidden)" }
+  ],
+  "paths": {
+    "/v1/policies/compile": { "post": { "operationId": "compileVekCodePolicy", "x-cli-command": "veklom policy verify <file.asd>" } },
+    "/v1/governance/pia/validate": { "post": { "operationId": "validateGovernancePia", "x-cli-command": "veklom governance pia-check --sovereign-zone ca-yul-02" } },
+    "/v1/cells/execute": { "post": { "operationId": "executeIsolatedCell", "x-cli-command": "veklom cell run --runtime kata-4.3.1 --listen-port 8092", "x-execution-kind": "PRIOR_ARTWORK_STUB" } },
+    "/v1/cells/{id}/evaporate": { "post": { "operationId": "evaporateCellEstop", "x-cli-command": "veklom cell estop <cell-id>", "x-execution-kind": "PRIOR_ARTWORK_STUB" } },
+    "/v1/switchboard/registers": { "patch": { "operationId": "patchSwitchboardRegisters", "x-cli-command": "veklom switchboard set --cr0 0x03 --burst 45" } },
+    "/v1/virtualdb/deltas/query": { "post": { "operationId": "executeVirtualDbQuery", "x-cli-command": "veklom virtualdb query --lane agent-sandbox-1" } },
+    "/v1/webmcp/tools/invoke": { "post": { "operationId": "invokeHardenedWebMcpTool", "x-cli-command": "veklom webmcp invoke --tool virtualdb.read --tool-count 14" } },
+    "/v1/mesh/corridor/nodes": { "get": { "operationId": "getCorridorMeshNodes", "x-cli-command": "veklom mesh inspect --band-profile optimal" } },
+    "/v1/mesh/corridor/heal": { "post": { "operationId": "triggerCorridorSelfHeal", "x-cli-command": "veklom mesh heal --quorum-witnesses 2" } },
+    "/v1/ledger/commit": { "post": { "operationId": "commitColdKeyEpoch", "x-cli-command": "veklom coldkey commit <epoch> --require-aal3", "x-execution-kind": "PRIOR_ARTWORK_STUB" } },
+    "/v1/audit/bundle": { "get": { "operationId": "getAuditEvidenceBundle", "x-cli-command": "veklom audit verify-bundle --listen-port 8092" } }
+  }
+}

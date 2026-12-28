@@ -1,0 +1,46 @@
+{
+  "timestampUtc": "2026-12-09T15:35:42.958560Z",
+  "environment": {
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "nodeVersion": "v22.14.0"
+  },
+  "artifact": "release/skies-by-veklom-cloud-v1.0.0-rc1.zip",
+  "sha256Verify": "PASS",
+  "checks": {
+    "homeHttp": 200,
+    "readyHttp": 200,
+    "readyBody": {
+      "ready": true,
+      "releaseTrack": "v1.0.0-rc1+",
+      "timestampUtc": "2026-12-09T15:35:42.386Z",
+      "uptimeSec": 8,
+      "checks": {
+        "controlPlane": true,
+        "evidenceLedgerPresent": true,
+        "acscIsm202612PolicyPresent": true,
+        "zeroTrackerFirewallDefaultDeny": true
+      }
+    },
+    "benchmarkHttp": 200,
+    "benchmarkBody": {
+      "ok": true,
+      "rail": "vgpu-fabric-os",
+      "benchmark": {
+        "measuredAtIso": "2026-12-09T15:35:42.600Z",
+        "provenance": "LIVE_MEASURED_ON_HOST",
+        "ringIterations": 10000,
+        "ringSlotBytes": 64,
+        "ringElapsedMs": 86.077,
+        "ringOpsPerSec": 116175,
+        "ringParityToggled": true,
+        "sollyaSamples": 53,
+        "sollyaMaxRelError": 0.00079445,
+        "ue5m3HeadroomVsE4m3": 137.14,
+        "ue5m3OverflowPreventedAt4096": true,
+        "receiptSha256": "c2506d23260f1b423b3c68f9911859dac4f67ff2d399b3944d919bbaad8f1c01"
+      }
+    }
+  },
+  "verdict": "PASS"
+}

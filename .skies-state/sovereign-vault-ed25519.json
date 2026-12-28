@@ -1,0 +1,7 @@
+{
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAdy69C3wCVDFcI6R7pAVN4Z8JdeaYNmGy2uCV5yRwElM=\n-----END PUBLIC KEY-----\n",
+  "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIFWmAxeONElGzzXD6v2hAZSRo96pOnPonPtlmfIKdsfD\n-----END PRIVATE KEY-----\n",
+  "publicKeyRawB64": "dy69C3wCVDFcI6R7pAVN4Z8JdeaYNmGy2uCV5yRwElM",
+  "fingerprint": "19ddad8e39ea7384",
+  "createdAt": "2026-12-06T15:43:14.797Z"
+}

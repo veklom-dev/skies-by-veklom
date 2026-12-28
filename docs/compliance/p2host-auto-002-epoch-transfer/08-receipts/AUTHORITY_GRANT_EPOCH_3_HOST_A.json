@@ -1,0 +1,15 @@
+{
+  "protocol": "veklom.authority.grant.v1",
+  "receipt_id": "urn:uuid:109b8ed5-50a4-4334-b955-601c9a8d3374",
+  "issuer": "authority-service:host-b",
+  "key_id": "SHA256:699b4fd93412f26527b270d227ae4f4355b06dd247cd5960635b12e059ab5815",
+  "scope_id": "scope:veklom:consequence:001",
+  "transition_id": "urn:uuid:7f3b891e-4c12-4d89-9a21-88f17a99210c",
+  "holder": "HOST_A",
+  "epoch": 3,
+  "runtime_binding_digest": "runtime:veklom:host_a",
+  "issued_at_utc": "2026-09-18T07:12:21.931768+00:00",
+  "expires_at_utc": "2026-09-18T07:22:21.931768+00:00",
+  "receipt_nonce": "0b608230795bd29da4d78361ebe9aeb5",
+  "signature": "/HFOSXW22okteYYN6ItzgMQkxymHSBe/V3Yf/vtySf3E8wWXAQV8IwtgsU0DX+VM73FGt1LcReHNB8Po/fibAg=="
+}

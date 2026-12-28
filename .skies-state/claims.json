@@ -1,0 +1,130 @@
+[
+  {
+    "claimId": "CLM-276C9ADE29C7",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-04T19:38:00.180Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "1b39897374094074f8df4843c8d121f104526594e8985c572d5251fe95d7f910",
+    "claimTokenPrefix": "skies_clm_0719ae8117ff",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-A6F6C3358222",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-04T19:46:21.040Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "71a532545284536c63191119dbc80a2914af9f8a9260f2cb5685cfe8c70b8bd1",
+    "claimTokenPrefix": "skies_clm_751084bae0d8",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-BE1B5D0D7D02",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-04T20:12:16.233Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "f28e0a0d69f62c31d6a064f55112c7b33986ff274f570eef39e06fc11f965823",
+    "claimTokenPrefix": "skies_clm_208ff141ccc2",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-0641DEADA124",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-04T21:21:05.315Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "780e64102123711c27b7d4c7701975fa189495cc182cbf6f5f02cefbfbed88f0",
+    "claimTokenPrefix": "skies_clm_a0431ec56f9c",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-B699D4DBC666",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-05T10:31:42.838Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "63593712f4bc813a71869effa8ad8f229c14157bb6154b0986d506dc50d11e3d",
+    "claimTokenPrefix": "skies_clm_d36d20822f51",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-FCA71E018D6A",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-05T19:55:10.668Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "97d8d2803e2e4aa67ae6b7b1b7a68a858692abbc188ed25ac828184161bdc9bf",
+    "claimTokenPrefix": "skies_clm_320e8d9cebdc",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-39BC7385D31F",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-06T20:35:06.146Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "0fc8f09f3e610a9fd723b856063131814ac423e1576104cb9f24a7dd41fd3254",
+    "claimTokenPrefix": "skies_clm_9cf0bceda2b4",
+    "status": "CLAIMED_AND_SCOPED"
+  },
+  {
+    "claimId": "CLM-C1AE6E486488",
+    "callerType": "ai_agent",
+    "subjectId": "fabric-verifier@veklom.ca",
+    "sovereignZone": "ca-yul-02",
+    "claimedAtIso": "2026-12-08T00:20:03.864Z",
+    "scopedTools": [
+      "virtualdb.read",
+      "vlink.dispatch",
+      "skies.closed_loop_rail"
+    ],
+    "spendCapUsd": 50,
+    "bindingDigestSha256": "a160a4d43c8ab8e3bd3a1d6b620fdcad7e56003fff433d27949f1eb39fde2ace",
+    "claimTokenPrefix": "skies_clm_b83ac51a7a5f",
+    "status": "CLAIMED_AND_SCOPED"
+  }
+]

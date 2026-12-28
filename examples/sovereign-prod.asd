@@ -1,0 +1,14 @@
+# Veklom Production Sovereign Policy Specification (Canadian Residency + Law 25 + VLink Ch 100000)
+system veklom_sovereign_prod ca-yul-02
+capability law25_bilingual_pii ramq_sin_luhn_zero_plaintext
+capability quic_vlink_channel udp_443_channel_100000
+pipeline sovereign_audit_gate two_pass_ram_overlay
+step parse_and_canonicalize rfc8785_jcs_rfc8949_dcbor
+step verify_nine_point_harness ecdsa_p256_sha256_fail_closed
+guard residency_canadian_only ca-yul-02
+guard webmcp_tool_ceiling max_25_tools_cedar_partial_eval
+assert zero_plaintext_egress consequence_delta_cad_0
+lease ephemeral_bucket_b 900s
+max_memory microvm_cell 512MiB
+evaporate on_policy_breach o1_key_shred_zeroize
+estop hardware_coldkey_halt fido2_aal3_nfc_required

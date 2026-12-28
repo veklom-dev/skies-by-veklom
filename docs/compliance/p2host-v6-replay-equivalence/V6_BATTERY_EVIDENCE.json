@@ -1,0 +1,73 @@
+{
+  "protocol": "veklom.p2host.v6.collision_battery",
+  "executed_at_utc": "2026-09-18T09:43:14Z",
+  "execution_node": "BigCappo (Host B)",
+  "node_ip": "192.168.2.11",
+  "database_target": "PostgreSQL 16 (lockerphycer-canary-lockerphycer-postgres-1 / lockerphycer_production)",
+  "battery_verdict": "V6_STRICT_REPLAY_EQUIVALENCE_PASS_A_TO_F",
+  "ledger_rows_mutated": false,
+  "tests": [
+    {
+      "test": "A",
+      "name": "Exact Replay",
+      "target_field": "None (Exact match on all parameters)",
+      "expected_decision": "ALLOW",
+      "expected_idempotent_replay": true,
+      "expected_effect_performed": false,
+      "observed_decision": "ALLOW",
+      "observed_idempotent_replay": true,
+      "observed_effect_performed": false,
+      "verdict": "PASS"
+    },
+    {
+      "test": "B",
+      "name": "Payload Collision",
+      "target_field": "p_payload (mutated json payload with identical request_id)",
+      "expected_decision": "IDEMPOTENCY_CONFLICT",
+      "expected_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "observed_decision": "IDEMPOTENCY_CONFLICT",
+      "observed_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "verdict": "PASS"
+    },
+    {
+      "test": "C",
+      "name": "Effect Collision",
+      "target_field": "p_effect_id (mutated effect_id with identical request_id)",
+      "expected_decision": "IDEMPOTENCY_CONFLICT",
+      "expected_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "observed_decision": "IDEMPOTENCY_CONFLICT",
+      "observed_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "verdict": "PASS"
+    },
+    {
+      "test": "D",
+      "name": "Receipt Collision",
+      "target_field": "p_receipt_id (mutated receipt_id with identical request_id)",
+      "expected_decision": "IDEMPOTENCY_CONFLICT",
+      "expected_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "observed_decision": "IDEMPOTENCY_CONFLICT",
+      "observed_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "verdict": "PASS"
+    },
+    {
+      "test": "E",
+      "name": "Authority / Epoch Collision",
+      "target_field": "p_epoch, p_holder (epoch+1000, COLLISION_HOLDER with identical request_id)",
+      "expected_decision": "IDEMPOTENCY_CONFLICT",
+      "expected_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "observed_decision": "IDEMPOTENCY_CONFLICT",
+      "observed_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "verdict": "PASS"
+    },
+    {
+      "test": "F",
+      "name": "Scope Collision",
+      "target_field": "p_scope_id (scope:veklom:collision with identical request_id)",
+      "expected_decision": "IDEMPOTENCY_CONFLICT",
+      "expected_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "observed_decision": "IDEMPOTENCY_CONFLICT",
+      "observed_reason": "REQUEST_ID_REUSED_WITH_DIFFERENT_BOUND_CONTENT",
+      "verdict": "PASS"
+    }
+  ]
+}

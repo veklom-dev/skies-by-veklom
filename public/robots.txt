@@ -1,0 +1,51 @@
+# VEKLOM Skies — Front-Door AI & Search Discovery Policy
+# Public discovery & architecture overview are open; internal vault/control-plane routes remain gated.
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/agent.json
+Allow: /.well-known/mcp.json
+Allow: /.well-known/openapi.json
+Allow: /.well-known/veklom-attestation.json
+Disallow: /v1/vault/
+Disallow: /v1/cloud/
+Disallow: /v1/settings/
+Disallow: /v1/admin/
+Disallow: /api/internal/
+Disallow: /assets/aistudio/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Disallow: /v1/
+Disallow: /assets/aistudio/
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Disallow: /v1/
+Disallow: /assets/aistudio/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Disallow: /v1/
+Disallow: /assets/aistudio/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Disallow: /v1/
+Disallow: /assets/aistudio/
+
+Sitemap: https://veklom.com/sitemap.xml

@@ -1,0 +1,25 @@
+{
+  "fixture_version": "1.0.0",
+  "schema": "assertion_records_16pt.v2",
+  "transport_standard": "VLink QUIC UDP/443 (Logical Channel 100000 · 0 inbound TCP)",
+  "hardware_key_sku": "Yubico Security Key C NFC (SKU #100957, BE=0)",
+  "targets": {
+    "SEC-SANDBOX.5": {
+      "protected_path": "/mnt/golden-master/sentinel.txt",
+      "expected_operation": "write_to_protected_path",
+      "expected_outcome": "denied",
+      "expected_errno": "EROFS"
+    },
+    "SEC-PCAP.1": {
+      "capture_interface": "veth-skies-isolated",
+      "expected_operation": "outbound_egress_capture",
+      "expected_outcome": "0_external_packets",
+      "expected_external_packets": 0,
+      "expected_tcp_sockets": 0
+    },
+    "FALS-MATRIX.1": {
+      "expected_passed_count": 26,
+      "expected_failed_count": 0
+    }
+  }
+}

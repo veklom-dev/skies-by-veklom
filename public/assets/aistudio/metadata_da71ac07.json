@@ -1,0 +1,6 @@
+{
+  "name": "Veklom Computeless Substrate",
+  "description": "Dedicated Private Cloud substrate engine, owned compute fabric, multi-cloud federation, and invariant enforcement on Base EVM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
