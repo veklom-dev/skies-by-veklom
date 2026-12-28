@@ -1,82 +1,88 @@
-# Veklom Core & Skies
-
-**Where the cloud meets its private side.**
-
-`veklom-core` houses the fail-closed verification harness, kernel containment probes, eBPF LSM policies, Canadian control-plane cutover blueprints, bilingual MCP PII tokenization proxy, and CI evidence gates for the Veklom / Skies Sovereign AI Execution fabric.
-
----
-
-## Core Architectural Invariants
-
-1. **Consequence Law Zero (`ΔC ≡ $0.00`):** Speculative agent actions run in volatile Copy-on-Write isolation. Unauthorized writes or egress attempts are blocked synchronously and shredded before persistent state is modified.
-2. **Decoupled Custody & Compute:** Persistent data, encryption keys, and policy governance remain under sovereign custody on Canadian-owned infrastructure, treating external cloud GPUs as untrusted arithmetic engines.
-3. **Fail-Closed Evidence Verification:** Artifact presence is strictly separated from security pass/fail outcomes. Missing files, SHA-256 mismatches, placeholder commit strings, or unexpected kernel errnos/packets immediately exit non-zero (`exit 1`).
-
----
-
-## Repository Structure
-
-```text
-veklom-core/
-├── .github/
-│   └── workflows/
-│       └── evidence-gate.yml                   # CI gate: EROFS, tcpdump, SHA-256 & outcome verification
-├── deploy/
-│   └── canadian-cutover/
-│       ├── cnpg-postgres-ha.yaml               # Canadian PostgreSQL 17 HA (QIX <-> TorIX, zero US egress)
-│       └── keycloak-webauthn-aal3-realm.json   # Self-hosted OIDC enforcing hardware WebAuthn
-├── evidence/
-│   └── assertion_records_16pt.json             # Generated 9-assertion / 5-scope manifest
-├── policies/
-│   └── tetragon-zero-egress-lsm.yaml           # Consolidated Cilium Tetragon eBPF LSM policy
-├── scripts/
-│   ├── check_wsl2_kvm_prereqs.sh               # WSL2 nested virtualization & /dev/kvm check
-│   └── run_kernel_egress_audit.mjs             # SEC-PCAP.1: isolated netns + tcpdump zero-egress audit
-├── tests/
-│   └── test_microvm_governed_cli.mjs           # SEC-SANDBOX.5: read-only EROFS write-denial probe
-├── tools/
-│   ├── generate_assertion_records.mjs          # Binds evidence to git rev-parse HEAD + SHA-256
-│   └── verify-evidence-bundle.mjs              # Standalone fail-closed black-box verifier
-├── .gitignore
-└── README.md
-```
+<div align="center">
+  <img src="./assets/veklom-mark-dark.svg" alt="VEKLOM" width="88" />
+  <h1>Skies by Veklom</h1>
+  <h3>Where Cloud Meets Its Private Side.</h3>
+  <p>A <strong>Veklom Inc.</strong> Technology Product</p>
+  <p>
+    <a href="https://veklom.com/">Live Site</a> &middot;
+    <a href="https://api.veklom.com/api/ready">API Readiness</a> &middot;
+    <a href="https://veklom-legal.jh85m8vjq2.workers.dev/security.html">Security</a> &middot;
+    <a href="https://veklom-legal.jh85m8vjq2.workers.dev/privacy.html">Privacy</a> &middot;
+    <a href="https://veklom-legal.jh85m8vjq2.workers.dev/legal.html">Legal</a>
+  </p>
+</div>
 
 ---
 
-## Quickstart (WSL2 / Ubuntu 24.04)
+## 01. Corporate & Product Identity
 
-### 1. Check Kernel & Virtualization Prerequisites
+| Field | Value |
+|---|---|
+| Legal Entity | Veklom Inc. |
+| Jurisdiction | Canada (Federal — CBCA) |
+| Incorporation Number | `1846466-9` (CRA BN `731336178 RC0001`) |
+| Product | Skies by Veklom |
+| Product ID | `VKLM-SKIES-001` |
+| Division | Sovereign Cloud Boundary |
+| Repository Type | Source & Distribution |
+| Development Status | `PREVIEW` |
+| Verification Status | `USERSPACE-VERIFIED` |
+| Ownership Status | `PENDING_VERIFICATION` |
+| Maintainer | `security@veklom.com` |
+| Last Reviewed | `2026-12-28` |
+
+> Corporate identity does not by itself establish legal ownership of every asset contained in this repository.
+
+## 02. Executive Overview
+
+**Skies by Veklom** provides a sovereign cloud boundary and API gateway (`veklom.com` / `api.veklom.com`) designed for organizations that require privacy-preserving routing, fail-closed API error handling, and verifiable audit trails before AI agents or cloud workloads interact with real systems.
+
+### Who is it for?
+- Engineering and security teams operating hybrid local-to-cloud AI workflows.
+- Canadian enterprises designing for PIPEDA and Québec Law 25 (*Loi 25*) data minimization.
+
+### Who is it not for?
+- Teams seeking certified bare-metal / HSM isolation without supplying their own hardware attestation.
+
+## 03. Capabilities & Maturity
+
+| ID | Capability | Status | Evidence |
+|---|---|---|---|
+| `VKLM-CAP-001` | Public API gateway & readiness probe (`/api/ready`) | `VERIFIED` | [`https://api.veklom.com/api/ready`](https://api.veklom.com/api/ready) |
+| `VKLM-CAP-002` | Fail-closed JSON `404` on unknown `/api/*` and `/v1/*` routes | `VERIFIED` | `server.ts` catch-all |
+| `VKLM-CAP-003` | Bare-metal / hardware attestation enforcement | `PLANNED` | `EXTERNAL_GATE` (TPM/SEV-SNP/TDX required) |
+
+## 04. Architecture & Trust Boundaries
+
+- **Public entry:** `https://veklom.com/` and `https://api.veklom.com/` routed via Cloudflare Tunnel (`:5000`).
+- **Fail-closed API boundary:** Unknown `/api/*` and `/v1/*` paths return structured JSON `404` (never SPA HTML `200`).
+- **Security edge:** Sensitive scanner paths (e.g., `/.env`, `/.git/config`) return `HTTP 403`.
+- **Assurance boundary:** Current runtime checks are **userspace-verified** on `win32-x64`, not bare-metal or HSM certified.
+
+## 05. Verification
+
 ```bash
-bash scripts/check_wsl2_kvm_prereqs.sh
+curl -fsS https://api.veklom.com/api/ready
 ```
 
-### 2. Run Live Kernel Containment & Egress Proofs
-```bash
-# SEC-SANDBOX.5: Verify unauthorized write returns EROFS
-sudo node tests/test_microvm_governed_cli.mjs
+## 06. Security, Privacy & Legal
 
-# SEC-PCAP.1: Verify 0 external packets and 0 established TCP sockets in isolated netns
-sudo node scripts/run_kernel_egress_audit.mjs
-```
+- Vulnerability reporting: `security@veklom.com`
+- Legal / privacy inquiries (PIPEDA, Québec Law 25, GDPR): `legal@veklom.com`
+- Trust & Legal Hub: [`https://veklom-legal.jh85m8vjq2.workers.dev/`](https://veklom-legal.jh85m8vjq2.workers.dev/)
 
-### 3. Generate & Verify the Evidence Bundle
-```bash
-node tools/generate_assertion_records.mjs
-node tools/verify-evidence-bundle.mjs
-```
+## 07. Machine Discovery
+
+- Manifest: [`./veklom.yaml`](./veklom.yaml)
+- Discovery does not grant execution authority, private source access, or licensing rights.
+
+## 08. Federal Incorporation Disclaimer
+
+Veklom Inc. is incorporated federally under the *Canada Business Corporations Act* (CBCA `#1846466-9`). Federal incorporation does not constitute Government of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic IP assignment, or a guarantee of commercial or technical performance.
 
 ---
 
-## Scope & Assurance Boundaries
-
-- **Local Verification Scope:** `verify-evidence-bundle.mjs` validates schema integrity, SHA-256 artifact digests, and measured test outcomes bound to an immutable `git rev-parse HEAD` commit SHA. Independent third-party operator reproduction and formal external assessments are tracked separately in `verification_scopes`.
-- **Hardware & Regulatory Framing:** WebAuthn/FIDO2 gating is framed as hardware-backed approval pending formal NIST SP 800-63-4 AAL3 conformance assessment. Policy mappings to NIST AI 600-1, Quebec Law 25, Bill C-8, and OSFI E-23 support audit readiness and do not constitute a standalone statutory certification.
-- **Subsystem Maturity:** Control-plane verification, bilingual RAMQ/SIN MCP PII tokenization, and local kernel probes are active in this repository; distributed bare-metal subsystems (`vlink`, `VIRTUALBD`, `VGPU VEKLOM`) are tracked as preview/planned components until dedicated specifications and benchmarks are published.
-
----
-
-## Pre-Push Security Hygiene Checklist
-
-- [ ] Ensure `.env` and any service-account JSONs are excluded by `.gitignore`.
-- [ ] Rotate any credentials previously exposed in local terminals or chat logs before pushing.
-- [ ] Confirm `git status` shows no raw `.pcap` captures or private keys staged for commit.
+<div align="center">
+  <strong>VEKLOM</strong> &middot; <em>Where Cloud Meets Its Private Side.</em><br/>
+  &copy; 2026 Veklom Inc. &middot; <a href="https://veklom.com">https://veklom.com</a> &middot; Standard: <code>VGS-004 v1.0.0-draft</code>
+</div>

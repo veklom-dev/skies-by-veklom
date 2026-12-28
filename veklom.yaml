@@ -1,0 +1,119 @@
+# VEKLOM CORPORATE REPOSITORY MANIFEST (VGS-004 v1.0.0-draft)
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PASSED"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: "1846466-9"
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-SKIES-001"
+  name: "Skies by Veklom"
+  slug: "skies-by-veklom"
+  division: "Sovereign Cloud Boundary"
+  category: "Sovereign Cloud & API Gateway"
+  summary: "Sovereign cloud boundary and fail-closed API gateway for governed AI and hybrid cloud workloads."
+  version: "1.0.0-rc1"
+  development_status: "PREVIEW"
+  commercial_status: "PREVIEW"
+  canonical_url: "https://veklom.com"
+  documentation_url: "https://github.com/veklom-dev/skies-by-veklom#readme"
+
+repository:
+  id: "VKLM-REPO-SKIES-001"
+  name: "skies-by-veklom"
+  url: "https://github.com/veklom-dev/skies-by-veklom"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+
+capabilities:
+  registry: "capabilities.json"
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "API Gateway Readiness Probe"
+      description: "Live /api/ready JSON endpoint on api.veklom.com."
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-SKIES-001"]
+      falsification_condition: "GET /api/ready returns non-200 or non-JSON."
+      last_verified: "2026-12-28"
+    - id: "VKLM-CAP-002"
+      name: "Fail-Closed API 404 Catch-All"
+      description: "Unknown /api/* and /v1/* routes return structured JSON 404 instead of SPA HTML."
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-SKIES-002"]
+      falsification_condition: "Unmatched /api/* path returns HTTP 200 text/html."
+      last_verified: "2026-12-28"
+
+verification:
+  overall_status: "USERSPACE-VERIFIED"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+    instructions: "README.md#05-verification"
+  evidence_registry: "evidence.json"
+
+security:
+  policy: "https://veklom-legal.jh85m8vjq2.workers.dev/security.html"
+  threat_model: "docs/THREAT_MODEL.md"
+  vulnerability_reporting:
+    method: "PRIVATE_DISCLOSURE"
+    contact: "security@veklom.com"
+  certifications:
+    claimed: []
+
+intellectual_property:
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+  patents:
+    status: "NOT_DECLARED"
+  trademarks:
+    registration_claimed: false
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  license_file: "LICENSE"
+  rights_granted_by_manifest: false
+
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  approved_for_publication: false
+  validation:
+    schema_passed: true
+    links_passed: false
+    claims_passed: true
+    ip_review_passed: false
+    security_review_passed: false
