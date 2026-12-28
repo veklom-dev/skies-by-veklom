@@ -1,6 +1,0 @@
-{
-  "name": "Veklom Nexus — x402 Sovereign Hub",
-  "description": "API-first x402 micro-payment engine, V-Chip Lab cluster monitor, and real-time 3D spatial command cockpit.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
