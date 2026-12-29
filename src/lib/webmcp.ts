@@ -4,6 +4,7 @@
  * All status tools query live same-origin `/status` & `/v1/*` endpoints.
  */
 import { evaluateGovernor, PILLARS } from '../engine/raftslabRuntimeEngine';
+import { EDGE_API_BASE, isLocalSkiesBackend } from './edgeBridge';
 
 export interface WebMcpToolDefinition {
   name: string;
@@ -96,6 +97,19 @@ export function registerSkiesWebMcp(handlers: {
         'Query live runtime status from Skies by Veklom (/status, /v1/settings/providers, and /v1/vault/status) without mock data.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       execute: async () => {
+        if (!isLocalSkiesBackend()) {
+          const [telRes, chainRes] = await Promise.allSettled([
+            fetch(`${EDGE_API_BASE}/api/telemetry`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`${EDGE_API_BASE}/api/chain/status`).then((r) => (r.ok ? r.json() : null)),
+          ]);
+          return {
+            origin: window.location.origin,
+            mode: 'CLOUD_EDGE',
+            telemetry: telRes.status === 'fulfilled' ? telRes.value : null,
+            chain: chainRes.status === 'fulfilled' ? chainRes.value : null,
+            checkedAtIso: new Date().toISOString(),
+          };
+        }
         const [statusRes, providersRes, vaultRes] = await Promise.allSettled([
           fetch('/status').then((r) => (r.ok ? r.json() : null)),
           fetch('/v1/settings/providers').then((r) => (r.ok ? r.json() : null)),

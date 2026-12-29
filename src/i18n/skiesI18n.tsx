@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { getLocale as getKitLocale, setLocale as setKitLocale } from '../kit/veklom-ecosystem-kit';
 
 export type SkiesLocale = 'en-CA' | 'fr-CA';
 
@@ -364,6 +365,11 @@ function detectInitialLocale(): SkiesLocale {
     const paramLang = params.get('lang');
     if (paramLang === 'fr-CA' || paramLang === 'fr') return 'fr-CA';
     if (paramLang === 'en-CA' || paramLang === 'en') return 'en-CA';
+    const kitLoc = getKitLocale();
+    if (kitLoc === 'fr-CA' || kitLoc === 'en-CA') {
+      const storedVeklom = window.localStorage.getItem('veklom_locale');
+      if (storedVeklom === 'fr-CA' || storedVeklom === 'en-CA') return storedVeklom;
+    }
     const stored = window.localStorage.getItem('skies_locale');
     if (stored === 'fr-CA' || stored === 'en-CA') return stored;
     if (navigator.language?.toLowerCase().startsWith('fr')) return 'fr-CA';
@@ -383,11 +389,31 @@ export function SkiesI18nProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage quota errors
     }
+    if (getKitLocale() !== next) {
+      setKitLocale(next);
+    }
   };
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  useEffect(() => {
+    const onLangChange = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ locale?: SkiesLocale }>).detail;
+      const next = detail?.locale ?? getKitLocale();
+      if (next === 'en-CA' || next === 'fr-CA') {
+        setLocaleState(next);
+        try {
+          window.localStorage.setItem('skies_locale', next);
+        } catch {
+          // ignore
+        }
+      }
+    };
+    window.addEventListener('veklom:langchange', onLangChange);
+    return () => window.removeEventListener('veklom:langchange', onLangChange);
+  }, []);
 
   return (
     <SkiesI18nContext.Provider value={{ locale, setLocale, t: TRANSLATIONS[locale] }}>

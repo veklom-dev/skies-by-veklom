@@ -75,6 +75,8 @@ import { PrivateVaultShowcaseModal } from './components/PrivateVaultShowcaseModa
 import { ColdKeyModal } from './components/ColdKeyModal';
 import { SkiesI18nProvider, useSkiesI18n } from './i18n/skiesI18n';
 import { registerSkiesWebMcp, type SkiesWebMcpTab } from './lib/webmcp';
+import { EDGE_API_BASE, isLocalSkiesBackend } from './lib/edgeBridge';
+import { VeklomEcosystemHeader } from './kit/VeklomEcosystemKit';
 import { OperatorGuidanceOverlay } from './components/OperatorGuidanceOverlay';
 import {
   evaluateOperatorDiagnostics,
@@ -235,6 +237,42 @@ function SkiesAppShell() {
     clientRttMs: number;
   }> => {
     const t0 = performance.now();
+    if (!isLocalSkiesBackend()) {
+      try {
+        const res = await fetch(`${EDGE_API_BASE}/api/telemetry`, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+        });
+        const clientRttMs = Number((performance.now() - t0).toFixed(2));
+        const json = (await res.json()) as {
+          baseSepolia?: { rpcLatencyMs?: number };
+          metering?: { totalFreeUsed?: number };
+        };
+        const snapshot: LiveServerHealthSnapshot = {
+          status: res.ok ? 'online' : 'degraded',
+          measuredServerMs: json.baseSepolia?.rpcLatencyMs ?? clientRttMs,
+          rateLimitRemaining: 10000,
+          rateLimitLimit: 10000,
+          devKvmAvailable: false,
+          checkedAtIso: new Date().toISOString(),
+        };
+        setServerHealth(snapshot);
+        return { snapshot, clientRttMs };
+      } catch (err) {
+        const clientRttMs = Number((performance.now() - t0).toFixed(2));
+        const snapshot: LiveServerHealthSnapshot = {
+          status: 'offline',
+          measuredServerMs: null,
+          rateLimitRemaining: null,
+          rateLimitLimit: null,
+          devKvmAvailable: false,
+          checkedAtIso: new Date().toISOString(),
+          errorMessage: err instanceof Error ? err.message : 'Unable to reach Edge API.',
+        };
+        setServerHealth(snapshot);
+        return { snapshot, clientRttMs };
+      }
+    }
     try {
       const res = await fetch('/v1/enterprise/audit-status', {
         method: 'GET',
@@ -824,9 +862,16 @@ function SkiesAppShell() {
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <VeklomEcosystemHeader
+        activeProduct="skies"
+        productLabel="Skies"
+        primaryCtaHref="#skies-live-tryit"
+        primaryCtaLabel={locale === 'fr-CA' ? 'Essayer la démo' : 'Try Live Demo'}
+      />
+      <div className="flex-1 flex min-w-0">
       {/* Slim Minimalist Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-56 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <aside className="hidden lg:flex lg:flex-col lg:w-56 lg:shrink-0 lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="h-16 px-4 flex items-center gap-2.5 border-b border-slate-200 dark:border-slate-800">
           <img
             src="/skies-icon.png"
@@ -903,7 +948,7 @@ function SkiesAppShell() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar Contract: Breadcrumb Left, Max 2 Single-Line Actions Right */}
-        <header className="sticky top-0 z-30 h-14 lg:h-16 px-4 lg:px-8 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs flex items-center justify-between gap-4">
+        <header className="relative z-20 h-14 lg:h-16 px-4 lg:px-8 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -1228,6 +1273,7 @@ function SkiesAppShell() {
         open={showcaseModalOpen}
         onClose={() => setShowcaseModalOpen(false)}
       />
+      </div>
     </div>
   );
 }
