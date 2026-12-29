@@ -21,6 +21,7 @@ import {
   type SmartBridgeStatePayload,
   type SmartBridgeTestCheck,
 } from '../engine/smartBridgeSnippets';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 interface SmartBridgeHubPanelProps {
   vaultFrozen: boolean;
@@ -324,7 +325,11 @@ export const SmartBridgeHubPanel: React.FC<SmartBridgeHubPanelProps> = ({
               disabled={busyAction !== null}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${busyAction === 'sync' ? 'animate-spin' : ''}`} />
+              {busyAction === 'sync' ? (
+                <VeklomActivityCue kind="transport" condition="active" size={14} showCaption={false} />
+              ) : (
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
               Sync Nexus Now
             </button>
             <button

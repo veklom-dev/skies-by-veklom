@@ -12,6 +12,7 @@ import type {
   MerkleDagDiagnosticsReport,
   VLinkMerkleNode,
 } from '../engine/vlinkMerkleDagEngine';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 export const VLinkMerkleDagPanel: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -167,7 +168,11 @@ export const VLinkMerkleDagPanel: React.FC = () => {
               aria-label="Refresh VLink DAG"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              {loading ? (
+                <VeklomActivityCue kind="authority" condition="active" size={14} showCaption={false} />
+              ) : (
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>

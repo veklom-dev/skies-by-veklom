@@ -9,9 +9,9 @@ import {
   Search,
   Copy,
   Check,
-  Loader2,
   GitBranch,
 } from 'lucide-react';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import {
   AgentRoleId,
   API_CATALOG_VERSION,
@@ -509,7 +509,7 @@ export const ApiWebMcpCatalogView: React.FC<ApiWebMcpCatalogViewProps> = ({
               className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-md bg-slate-900 text-white dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 disabled:opacity-60 cursor-pointer"
             >
               {executingHttp ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                <VeklomActivityCue kind="execution" condition="active" size={14} showCaption={false} />
               ) : (
                 <Play className="w-3.5 h-3.5" aria-hidden="true" />
               )}

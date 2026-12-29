@@ -13,9 +13,9 @@ import {
   Cpu,
   Download,
   FlaskConical,
-  Loader2,
   Wrench,
 } from 'lucide-react';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import {
   AnomalyDetectorId,
   BandPresetId,
@@ -1021,7 +1021,7 @@ export const CorridorMeshShieldView: React.FC<CorridorMeshShieldViewProps> = ({
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md bg-slate-900 text-white dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 disabled:opacity-60 whitespace-nowrap cursor-pointer"
             >
               {falsificationLoading ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                <VeklomActivityCue kind="execution" condition="active" size={14} showCaption={false} />
               ) : (
                 <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
               )}

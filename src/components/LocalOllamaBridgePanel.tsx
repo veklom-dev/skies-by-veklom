@@ -18,6 +18,7 @@ import {
   type OllamaChatResult,
   type OllamaProbeResult,
 } from '../engine/localOllamaBridge';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 const QUICK_PROMPTS = [
   {
@@ -124,7 +125,11 @@ export const LocalOllamaBridgePanel: React.FC<{ compact?: boolean }> = ({ compac
           disabled={probing}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 text-white dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 disabled:opacity-60 cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${probing ? 'animate-spin' : ''}`} aria-hidden="true" />
+          {probing ? (
+            <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+          ) : (
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
           {probing ? 'Testing…' : 'Test 127.0.0.1:11434'}
         </button>
       </div>

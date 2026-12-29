@@ -7,7 +7,6 @@ import {
   Ghost,
   Lock,
   Play,
-  RefreshCw,
   Route,
   ShieldAlert,
   ShieldCheck,
@@ -18,6 +17,7 @@ import {
 import { computeKeyFingerprint, isWebCryptoSupported } from '../lib/bucketEncryptionService';
 import type { VaultBucketView, VaultStatusSummary } from '../engine/privateVaultEngine';
 import type { CompatibilityReport } from '../engine/raftslabRuntimeEngine';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 interface PrivateVaultShowcaseModalProps {
   open: boolean;
@@ -498,7 +498,11 @@ export function PrivateVaultShowcaseModal({ open, onClose }: PrivateVaultShowcas
                 data-testid="run-addon-proof-btn"
                 className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-[0_0_24px_-4px_rgba(34,211,238,0.6)] transition cursor-pointer disabled:opacity-60 whitespace-nowrap"
               >
-                {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+                {busy ? (
+                  <VeklomActivityCue kind="authority" condition="active" size={14} showCaption={false} />
+                ) : (
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
                 Run Live Add-On Proof Flow
               </button>
             </div>

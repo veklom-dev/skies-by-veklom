@@ -15,6 +15,7 @@ import {
   Unlock,
   Zap,
 } from 'lucide-react';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import {
   NEXUS_DEPLOYMENT_META,
   UNIFIED_VEKLOM_LOOP_STAGES,
@@ -1043,7 +1044,11 @@ export const NexusDiscoveryLockerView: React.FC = () => {
                     disabled={probingSpecs}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 whitespace-nowrap cursor-pointer"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${probingSpecs ? 'animate-spin' : ''}`} aria-hidden="true" />
+                    {probingSpecs ? (
+                      <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+                    ) : (
+                      <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
                     Probe Machine Specs
                   </button>
                   <button

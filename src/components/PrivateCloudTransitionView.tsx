@@ -19,6 +19,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import {
   buildHostSiliconProfile,
   calculateAsymptoticCredits,
@@ -606,7 +607,11 @@ export const PrivateCloudTransitionView: React.FC<PrivateCloudTransitionViewProp
               onClick={() => void fetchLiveHostSpecs()}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap self-start md:self-auto cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${hostLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              {hostLoading ? (
+                <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+              ) : (
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
               Refresh Live Silicon
             </button>
           </div>
@@ -1687,7 +1692,11 @@ export const PrivateCloudTransitionView: React.FC<PrivateCloudTransitionViewProp
                   disabled={ollamaTestState.status === 'testing'}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${ollamaTestState.status === 'testing' ? 'animate-spin' : ''}`} aria-hidden="true" />
+                  {ollamaTestState.status === 'testing' ? (
+                    <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+                  ) : (
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
                   {ollamaTestState.status === 'testing' ? 'Testing 127.0.0.1:11434…' : 'Test Local Ollama (127.0.0.1:11434)'}
                 </button>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">

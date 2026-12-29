@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { ProviderCatalogEntry, ProviderId } from '../engine/providerSettingsEngine';
 import type { VaultStatusSummary } from '../engine/privateVaultEngine';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 interface ProviderSettingsViewProps {
   onOpenShowcaseModal?: () => void;
@@ -204,7 +205,12 @@ export const ProviderSettingsView: React.FC<ProviderSettingsViewProps> = ({
             onClick={loadSettings}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
+            {loading ? (
+              <VeklomActivityCue kind="transport" condition="active" size={14} showCaption={false} />
+            ) : (
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            )}{' '}
+            Refresh
           </button>
         </div>
       </div>

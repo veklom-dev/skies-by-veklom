@@ -20,6 +20,7 @@ import type {
 } from '../engine/deployStudioEngine';
 import type { AccessMode } from '../engine/sovereignEngine';
 import { LocalOllamaBridgePanel } from './LocalOllamaBridgePanel';
+import { VeklomActivityCue } from './VeklomActivityCue';
 
 interface DeployStudioViewProps {
   studio: DeployStudioState;
@@ -172,7 +173,11 @@ export function DeployStudioView({
               onClick={loadLiveHostStatus}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              {loading ? (
+                <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+              ) : (
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
               Re-Probe Host Kernel
             </button>
             <button

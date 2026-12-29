@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Pause, Play, RefreshCw, RotateCcw, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import type { LiveServerHealthSnapshot } from '../engine/operatorGuidanceEngine';
 import {
   appendQuicRttSample,
@@ -225,7 +226,11 @@ export const QuicTunnelRttGauge: React.FC<QuicTunnelRttGaugeProps> = ({
             data-testid="quic-rtt-probe-now-btn"
             className="inline-flex items-center justify-center gap-1.5 min-w-[144px] px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 disabled:opacity-60 whitespace-nowrap cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${manualProbing ? 'animate-spin' : ''}`} aria-hidden="true" />
+            {manualProbing ? (
+              <VeklomActivityCue kind="transport" condition="active" size={14} showCaption={false} />
+            ) : (
+              <RefreshCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
             <span>{manualProbing ? 'Probing…' : 'Probe Health Now'}</span>
           </button>
 

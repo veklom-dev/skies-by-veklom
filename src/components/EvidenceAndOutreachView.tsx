@@ -33,6 +33,7 @@ import {
   SOURCE_REVISION,
 } from '../engine/evidenceOutreachEngine';
 import { copyTextReliably, ExportPayload, triggerReliableExport } from '../utils/exportFile';
+import { VeklomActivityCue } from './VeklomActivityCue';
 import { ExportPreviewModal } from './ExportPreviewModal';
 import { EnterpriseDealRoomSection } from './EnterpriseDealRoomSection';
 import { SovereignCutoverAndVerifierSection } from './SovereignCutoverAndVerifierSection';
@@ -485,7 +486,11 @@ export function EvidenceAndOutreachView({
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${liveLoading ? 'animate-spin' : ''}`} />
+            {liveLoading ? (
+              <VeklomActivityCue kind="discovery" condition="active" size={14} showCaption={false} />
+            ) : (
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
             Probe Host Live
           </button>
         </div>
