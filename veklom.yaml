@@ -1,11 +1,17 @@
-# VEKLOM CORPORATE REPOSITORY MANIFEST (VGS-004 v1.0.0-draft)
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004 Corporate Release Gate | Schema Version: 1.0.0
+# This manifest is descriptive, not an authorization token.
+# It must never contain credentials, confidential IP, or non-public PII.
+# ============================================================
+
 schema:
   id: "VGS-004"
-  version: "1.0.0-draft"
+  version: "1.0.0"
   manifest_type: "corporate-product"
   visibility: "public"
-  validation_status: "PASSED"
-  last_reviewed: "2026-12-28"
+  validation_status: "CONDITIONAL_PASS"
+  last_reviewed: "2026-12-29"
 
 organization:
   legal_name: "Veklom Inc."
@@ -32,13 +38,13 @@ product:
   category: "Sovereign Cloud & API Gateway"
   summary: "Sovereign cloud boundary and fail-closed API gateway for governed AI and hybrid cloud workloads."
   version: "1.0.0-rc1"
-  development_status: "PREVIEW"
+  development_status: "IMPLEMENTED"
   commercial_status: "PREVIEW"
   canonical_url: "https://veklom.com"
   documentation_url: "https://github.com/veklom-dev/skies-by-veklom#readme"
 
 repository:
-  id: "VKLM-REPO-SKIES-001"
+  id: "VKLM-REPO-001"
   name: "skies-by-veklom"
   url: "https://github.com/veklom-dev/skies-by-veklom"
   classification: "SOURCE"
@@ -49,30 +55,45 @@ repository:
   default_branch: "main"
 
 capabilities:
-  registry: "capabilities.json"
   entries:
     - id: "VKLM-CAP-001"
-      name: "API Gateway Readiness Probe"
-      description: "Live /api/ready JSON endpoint on api.veklom.com."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-SKIES-001"]
-      falsification_condition: "GET /api/ready returns non-200 or non-JSON."
-      last_verified: "2026-12-28"
+      name: "API Gateway Readiness & Falsification Matrix"
+      description: "Live /api/ready JSON endpoint on api.veklom.com and local 26-case falsification matrix."
+      status: "IMPLEMENTED"
+      evidence_ids: ["VKLM-EVD-001"]
     - id: "VKLM-CAP-002"
       name: "Fail-Closed API 404 Catch-All"
       description: "Unknown /api/* and /v1/* routes return structured JSON 404 instead of SPA HTML."
-      status: "VERIFIED"
-      evidence_ids: ["VKLM-EVD-SKIES-002"]
-      falsification_condition: "Unmatched /api/* path returns HTTP 200 text/html."
-      last_verified: "2026-12-28"
+      status: "IMPLEMENTED"
+      evidence_ids: ["VKLM-EVD-001"]
+
+limitations:
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "CRITICAL OPEN_HUMAN_GATE: Historical git commit c3cff3b84a tracked .skies-state/ (Ed25519 keypair + webhook secret); files are untracked/gitignored at HEAD, but key rotation and git-filter-repo history purge remain pending."
+      impact: "Repository remains HOLD for corporate release until rotation and history purge complete."
+      status: "OPEN"
+    - id: "VKLM-LIM-002"
+      description: "Ownership chain-of-title and commercial license counsel review remain pending."
+      impact: "manifest.approved_for_publication remains false."
+      status: "OPEN"
 
 verification:
-  overall_status: "USERSPACE-VERIFIED"
+  overall_status: "VERIFIED_LOCAL"
   reproducibility:
     documented: true
     independently_reproduced: false
-    instructions: "README.md#05-verification"
-  evidence_registry: "evidence.json"
+    instructions: "README.md"
+  evidence:
+    - id: "VKLM-EVD-001"
+      claim_id: "VKLM-CAP-001"
+      status: "VERIFIED_LOCAL"
+      evidence_type: "TEST_REPORT"
+      artifact_url: "scripts/test_falsification_limits_matrix.mjs"
+      artifact_sha256: null
+      source_commit: "c4b98758fa9568124526c9771b256b52fdf91476"
+      test_date: "2026-12-29"
+      independent_verification: false
 
 security:
   policy: "SECURITY.md"
@@ -83,7 +104,14 @@ security:
   certifications:
     claimed: []
 
+privacy:
+  policy_url: null
+  personal_data_processed: false
+  data_residency_claimed: false
+  compliance_certification_claimed: false
+
 intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
   ownership_status: "PENDING_VERIFICATION"
   chain_of_title:
     verified: false
@@ -91,12 +119,58 @@ intellectual_property:
     status: "NOT_DECLARED"
   trademarks:
     registration_claimed: false
+  disclosure:
+    public_summary_allowed: true
+    confidential_material_included: false
 
 licensing:
   license_status: "PENDING_REVIEW"
   license_identifier: "LicenseRef-VEKLOM-Proprietary-Eval"
   license_file: "LICENSE"
+  open_source: false
+  commercial_license_available: true
   rights_granted_by_manifest: false
+
+commercial:
+  availability: "PREVIEW"
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    authentication_required: true
+    execution_authority_granted: false
+
+discovery:
+  canonical_name: "Skies by Veklom"
+  authoritative_sources:
+    - "https://veklom.com"
+    - "https://github.com/veklom-dev/skies-by-veklom"
+  ai_discovery:
+    public_metadata_available: true
+    automated_retrieval_permitted: true
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "CORPORATE_RELEASE_GATE_V1"
+  repository_owner: "@veklom-dev"
+  required_documents:
+    - "README.md"
+    - "LICENSE"
+    - "SECURITY.md"
+    - "CONTRIBUTING.md"
+    - ".github/CODEOWNERS"
+    - "veklom.yaml"
+  approvals:
+    technical: "VERIFIED_LOCAL"
+    security: "HOLD_OPEN_HUMAN_GATE"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+contributions:
+  policy: "CONTRIBUTING.md"
+  accepting_contributions: false
+  contributor_ip_terms_reviewed: false
 
 legal:
   government_endorsement_claimed: false
@@ -105,15 +179,72 @@ legal:
   copyright:
     year: 2026
     verified_rights_holder: null
-    notice: "Copyright ownership pending verification."
+    notice: "Copyright (c) 2026 Veklom Inc. All rights reserved. Ownership review pending."
+  applicable_license: "LICENSE"
   disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
 
 manifest:
-  version: "1.0.0-draft"
+  version: "1.0.0"
+  source_of_truth: "CORPORATE_REGISTRY"
   approved_for_publication: false
-  validation:
-    schema_passed: true
-    links_passed: false
-    claims_passed: true
-    ip_review_passed: false
-    security_review_passed: false
+
+extensions:
+  VGS-004-IP:
+    division: "Sovereign Cloud Boundary"
+    original_author_recorded: true
+    legal_owner: "Veklom Inc."
+    assignment_status: "PENDING_LEGAL_CLOSURE"
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: "NOT_DECLARED"
+    public_release_authorization: "HOLD"
+  VGS-004-SEC:
+    secret_scan_status: "PASS"
+    history_secret_scan_status: "FAIL_REQUIRES_ROTATION"
+    push_protection_enabled: true
+    private_vulnerability_reporting: true
+    dependency_audit_status: "PENDING"
+    security_policy_file: "SECURITY.md"
+    security_contact: "security@veklom.com"
+    rotation_status: "OPEN_HUMAN_GATE"
+    exception_register_ref: "03_REMEDIATION_REGISTER (private dossier)"
+  VGS-004-EVD:
+    verification_taxonomy_version: "1.0.0"
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+      - "CRITICAL: Ed25519 vault key + webhook secret rotation and git-filter-repo history purge (commit c3cff3b84a)"
+      - "Hosted CI failure remediation pending diagnosis"
+      - "Formal legal counsel review of IP assignment and license"
+    ci_workflow_ref: ".github/workflows/vgs-004.yml"
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: "1.0.0"
+    release_decision: "HOLD"
+    release_channel: "PREVIEW"
+    signing_status: "UNSIGNED_OPEN_GATE"
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: "Veklom Inc."
+    governing_statute: "Canada Business Corporations Act"
+    jurisdiction: "CA"
+    incorporation_status: "REPORTED"
+    counsel_review_status: "PENDING_COUNSEL_REVIEW"
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: "https://github.com/veklom-dev/skies-by-veklom"
+    mirror_of: null
+    pinned_profile_repo: true
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false

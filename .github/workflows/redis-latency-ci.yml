@@ -77,7 +77,9 @@ jobs:
           path: telemetry-dropped-packets.json
 
       - name: Notify engineering team via email if P99 > 2ms
-        if: steps.eval_gate.outputs.breached == 'true'
+        if: steps.eval_gate.outputs.breached == 'true' && env.SMTP_CONFIGURED == 'true'
+        env:
+          SMTP_CONFIGURED: ${{ secrets.SMTP_HOST != '' && secrets.SMTP_USERNAME != '' && secrets.SMTP_PASSWORD != '' }}
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ secrets.SMTP_HOST }}
