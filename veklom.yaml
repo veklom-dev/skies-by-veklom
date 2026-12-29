@@ -75,7 +75,7 @@ verification:
   evidence_registry: "evidence.json"
 
 security:
-  policy: "https://veklom-legal.jh85m8vjq2.workers.dev/security.html"
+  policy: "SECURITY.md"
   threat_model: "docs/THREAT_MODEL.md"
   vulnerability_reporting:
     method: "PRIVATE_DISCLOSURE"
@@ -94,7 +94,7 @@ intellectual_property:
 
 licensing:
   license_status: "PENDING_REVIEW"
-  license_identifier: null
+  license_identifier: "LicenseRef-VEKLOM-Proprietary-Eval"
   license_file: "LICENSE"
   rights_granted_by_manifest: false
 

@@ -16,6 +16,8 @@ firebase-adminsdk*.json
 .pypirc
 
 # --- Local Auth, Databases & Sovereign Vault State ---
+.skies-state/
+logs/
 pgdata/
 *.sqlite
 *.sqlite3

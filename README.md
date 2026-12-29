@@ -20,7 +20,7 @@
 |---|---|
 | Legal Entity | Veklom Inc. |
 | Jurisdiction | Canada (Federal — CBCA) |
-| Incorporation Number | `1846466-9` (CRA BN `731336178 RC0001`) |
+| Incorporation Number | `CBCA #1846466-9` |
 | Product | Skies by Veklom |
 | Product ID | `VKLM-SKIES-001` |
 | Division | Sovereign Cloud Boundary |
@@ -32,6 +32,16 @@
 | Last Reviewed | `2026-12-28` |
 
 > Corporate identity does not by itself establish legal ownership of every asset contained in this repository.
+
+## Verification Status & Open Gates
+
+| Surface | Status | Scope |
+|---|---|---|
+| TypeScript check & production build | `VERIFIED_LOCAL` | Reproducible via `npm run lint` and `npm run build` |
+| Hosted CI workflows | `CI_CONFIGURED` | `.github/workflows/` (check Actions tab for live run state) |
+| Hardware / HSM / kernel proofs | `OPEN_HARDWARE_GATE` | Bare-metal / TPM / optical attestation pending independent hardware verification |
+| Legal IP & commercial license review | `OPEN_LEGAL_GATE` | `approved_for_publication: false` in `veklom.yaml` pending counsel sign-off |
+| Historical key rotation | `OPEN_HUMAN_GATE` | Local runtime state directory (`.skies-state/`) untracked; key rotation and git-history cleanup tracked privately |
 
 ## 02. Executive Overview
 
